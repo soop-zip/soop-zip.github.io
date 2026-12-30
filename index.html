@@ -1,0 +1,3091 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>어서와요, 대나무숲🎋</title>
+<meta property="og:title" content="어서와요, 대나무숲🎋">
+<meta property="og:description" content="마음을 비우고, 작은 쉼과 위로를 꺼내는 조용한 숲">
+<style>
+  /*
+    Concept:
+    1) Misty bamboo grove at dusk (deep sage stalks, soft mist, jade ground)
+    2) Late-night radio booth (dark walnut desk, warm amber ON AIR light)
+    3) Rain-washed shoreline (wet sand, words fading with the tide)
+    Chosen: Misty bamboo grove — directly matches the user's "대나무숲".
+    Ground: calm mist-jade (#E7EFEA light / #0E1A16 moonlit dark), with softly swaying bamboo stalks at the edges and warm translucent mist sheets floating inside.
+  */
+  :root {
+    --ground: #E4EDE7;
+    --ground-deep: #D3E1D8;
+    --mist: rgba(255, 255, 255, 0.78);
+    --mist-strong: rgba(255, 255, 255, 0.92);
+    --ink: #182921;
+    --muted: #4B6357;
+    --faint: #7A9185;
+    --stalk: #416B55;
+    --stalk-soft: #608C74;
+    --on-stalk: #F6FAF7;
+    --bamboo-line: rgba(45, 90, 67, 0.14);
+    --chip-bg: rgba(45, 90, 67, 0.08);
+    --amber: #A16207;
+    --radius: 22px;
+    --radius-sm: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0E1A16;
+      --ground-deep: #09120F;
+      --mist: rgba(24, 42, 35, 0.80);
+      --mist-strong: rgba(30, 52, 43, 0.94);
+      --ink: #ECF3EE;
+      --muted: #A9C0B3;
+      --faint: #6F8A7C;
+      --stalk: #77B794;
+      --stalk-soft: #539471;
+      --on-stalk: #0E1A16;
+      --bamboo-line: rgba(132, 202, 164, 0.16);
+      --chip-bg: rgba(132, 202, 164, 0.12);
+      --amber: #F5C26B;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: linear-gradient(180deg, var(--ground) 0%, var(--ground-deep) 100%);
+    color: var(--ink);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    position: relative;
+    overflow-x: hidden;
+    padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  /* Ambient bamboo silhouette backdrop (absolute document layer — zero iOS fixed-position keyboard jump) */
+  .grove {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    min-height: 920px;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    opacity: 0.30;
+  }
+  @media (prefers-color-scheme: dark) {
+    .grove { opacity: 0.22; }
+  }
+  .grove svg.full-grove {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.42) 30%, rgba(0,0,0,0.18) 50%, rgba(0,0,0,0.42) 70%, rgba(0,0,0,1) 100%);
+    mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.42) 30%, rgba(0,0,0,0.18) 50%, rgba(0,0,0,0.42) 70%, rgba(0,0,0,1) 100%);
+  }
+  .grove svg {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    height: 100%;
+    width: 180px;
+  }
+  .grove .left {
+    left: -18px;
+  }
+  .grove .right {
+    right: -18px;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Quiet header */
+  header {
+    text-align: center;
+    padding: 10px 6px 4px;
+  }
+  h1 {
+    margin: 0;
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .overlay-grove {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    opacity: 0.14;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.42) 30%, rgba(0,0,0,0.18) 50%, rgba(0,0,0,0.42) 70%, rgba(0,0,0,1) 100%);
+    mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.42) 30%, rgba(0,0,0,0.18) 50%, rgba(0,0,0,0.42) 70%, rgba(0,0,0,1) 100%);
+  }
+  @media (prefers-color-scheme: dark) {
+    .overlay-grove { opacity: 0.12; }
+  }
+  .overlay-grove svg.full-grove {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .whisper {
+    margin: 18px 0 14px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  /* Mode switcher */
+  .modes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--mist);
+    padding: 5px;
+    border-radius: 999px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .mode-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    min-height: 44px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 180ms ease-out, color 180ms ease-out, transform 120ms ease-out;
+  }
+  .mode-btn:active { transform: scale(.97); }
+  .mode-btn.active {
+    background: var(--stalk);
+    color: var(--on-stalk);
+  }
+
+  /* Mist panel */
+  .panel {
+    background: var(--mist);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: var(--radius);
+    padding: 20px;
+    min-width: 0;
+  }
+  .panel h2 {
+    margin: 0 0 6px;
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .desc {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* Mood chips */
+  .moods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .mood {
+    appearance: none;
+    border: 1px solid transparent;
+    background: var(--chip-bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 40px;
+    padding: 0 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background-color 160ms ease-out, color 160ms ease-out;
+  }
+  .mood:active { transform: scale(.96); }
+  .mood.active {
+    background: var(--stalk);
+    color: var(--on-stalk);
+    font-weight: 600;
+  }
+
+  /* Textarea */
+  .sheet {
+    position: relative;
+    transition: opacity 900ms ease-out, transform 900ms ease-out, filter 900ms ease-out;
+  }
+  .sheet.fading {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.96);
+    filter: blur(6px);
+  }
+  textarea {
+    appearance: none;
+    width: 100%;
+    min-height: 150px;
+    padding: 15px 16px;
+    border: 1px solid var(--bamboo-line);
+    border-radius: var(--radius-sm);
+    background: var(--mist-strong);
+    color: var(--ink);
+    font-family: Pretendard, system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    resize: vertical;
+    outline: none;
+    transition: border-color 140ms ease-out, box-shadow 140ms ease-out;
+  }
+  textarea::placeholder { color: var(--faint); }
+  textarea:focus {
+    border-color: var(--stalk);
+    box-shadow: 0 0 0 3px var(--chip-bg);
+  }
+
+  /* Actions */
+  .actions {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .btn {
+    appearance: none;
+    border: none;
+    min-height: 48px;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0 14px;
+    transition: transform 120ms ease-out, opacity 160ms ease-out;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary {
+    background: var(--stalk);
+    color: var(--on-stalk);
+  }
+  .btn-soft {
+    background: var(--chip-bg);
+    color: var(--ink);
+  }
+  .btn-full { width: 100%; }
+
+  /* Echo message */
+  .echo {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--chip-bg);
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    text-align: center;
+    animation: fadeIn 500ms ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Guided reflection */
+  .prompts {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .p-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+    display: block;
+  }
+  .p-input {
+    appearance: none;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid var(--bamboo-line);
+    border-radius: var(--radius-sm);
+    background: var(--mist-strong);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14.5px;
+    outline: none;
+  }
+  .p-input:focus {
+    border-color: var(--stalk);
+    box-shadow: 0 0 0 3px var(--chip-bg);
+  }
+
+  /* Breathing circle */
+  .breath-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 8px 8px;
+    gap: 18px;
+  }
+  .circle-stage {
+    position: relative;
+    width: 218px;
+    height: 218px;
+    display: grid;
+    place-items: center;
+  }
+  .ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: radial-gradient(circle, var(--stalk-soft) 0%, var(--chip-bg) 68%, transparent 72%);
+    opacity: 0.35;
+    transform: scale(0.68);
+    transition: transform 1000ms ease-in-out, opacity 1000ms ease-in-out;
+  }
+  .ring.inhale { transform: scale(1.16); opacity: 0.64; transition-duration: 4000ms; }
+  .ring.hold { transform: scale(1.16); opacity: 0.54; transition-duration: 7000ms; }
+  .ring.exhale { transform: scale(0.66); opacity: 0.28; transition-duration: 8000ms; }
+  .core {
+    position: relative;
+    width: 124px;
+    height: 124px;
+    border-radius: 999px;
+    background: var(--mist-strong);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+  }
+  .phase {
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .sec {
+    margin-top: 4px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--stalk);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Saved notes */
+  .note-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .note {
+    background: var(--mist-strong);
+    border-radius: var(--radius-sm);
+    padding: 14px 15px;
+  }
+  .note-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .note-meta {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--chip-bg);
+    color: var(--stalk);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .note-text {
+    font-size: 14.5px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    color: var(--ink);
+  }
+  .del-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--faint);
+    font-size: 12.5px;
+    font-family: inherit;
+    min-height: 36px;
+    padding: 0 8px;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+  .del-btn:active { color: var(--ink); background: var(--chip-bg); }
+  .empty {
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--muted);
+    padding: 18px 8px;
+  }
+
+  /* My Forest: Calendar + filter + bulk delete */
+  .forest-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .forest-head h2 { margin: 0; }
+  .cal-card {
+    background: var(--mist-strong);
+    border-radius: var(--radius-sm);
+    padding: 14px 12px 12px;
+    margin-bottom: 12px;
+  }
+  .cal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .cal-title {
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+  .cal-arrow {
+    appearance: none;
+    border: none;
+    background: var(--chip-bg);
+    color: var(--ink);
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: transform 120ms ease-out;
+  }
+  .cal-arrow:active { transform: scale(.92); }
+  .cal-dow {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+  }
+  .cal-cell {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+    min-height: 44px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 140ms ease-out, transform 120ms ease-out;
+  }
+  .cal-cell:active { transform: scale(.92); }
+  .cal-cell.other { color: var(--faint); }
+  .cal-cell.today { font-weight: 700; box-shadow: inset 0 0 0 1px var(--bamboo-line); }
+  .cal-cell.selected {
+    background: var(--stalk);
+    color: var(--on-stalk);
+    font-weight: 700;
+  }
+  .cal-dot {
+    width: 10px;
+    height: 5px;
+    border-radius: 90% 10% 90% 10%;
+    background: var(--stalk);
+    transform: rotate(-4deg);
+    opacity: 0;
+  }
+  .cal-cell.has-note .cal-dot { opacity: 1; }
+  .cal-cell.selected .cal-dot { background: var(--on-stalk); }
+
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .f-chip {
+    appearance: none;
+    border: none;
+    background: var(--chip-bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .f-chip.active {
+    background: var(--stalk);
+    color: var(--on-stalk);
+    font-weight: 600;
+  }
+  .bulk-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--chip-bg);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .bulk-info {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .bulk-btns {
+    display: flex;
+    gap: 6px;
+  }
+  .mini-btn {
+    appearance: none;
+    border: none;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--mist-strong);
+    color: var(--ink);
+  }
+  .mini-btn.danger {
+    background: rgba(185, 28, 28, 0.60);
+    color: #FFFFFF;
+  }
+  .note.select-mode {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    cursor: pointer;
+  }
+  .note-chk {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 1.5px solid var(--muted);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: grid;
+    place-items: center;
+    transition: background-color 140ms ease-out, border-color 140ms ease-out;
+  }
+  .note.picked .note-chk {
+    background: var(--stalk);
+    border-color: var(--stalk);
+  }
+  .note-chk svg {
+    width: 13px;
+    height: 13px;
+    stroke: var(--on-stalk);
+    stroke-width: 2.8;
+    fill: none;
+    opacity: 0;
+  }
+  .note.picked .note-chk svg { opacity: 1; }
+  .note-main { flex: 1; min-width: 0; }
+
+  /* Bottom chat link */
+  .talk-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    border-radius: var(--radius);
+    background: var(--stalk);
+    color: var(--on-stalk);
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 600;
+    padding: 0 18px;
+    transition: transform 120ms ease-out;
+  }
+  .talk-link:active { transform: scale(.98); }
+
+  /* Gentle safety footer */
+  .care-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+    padding: 4px 10px 0;
+  }
+  .care-note a,
+  .care-note .care-num {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Chat box inside bamboo forest */
+  .chat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .chat-clear {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--faint);
+    font-family: inherit;
+    font-size: 12.5px;
+    min-height: 36px;
+    padding: 0 8px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .chat-clear:active { color: var(--ink); background: var(--chip-bg); }
+  .chat-log {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    max-height: 280px;
+    overflow-y: auto;
+    padding: 6px 2px 10px;
+    margin-bottom: 10px;
+  }
+  .msg-row {
+    display: flex;
+    flex-direction: column;
+    max-width: 84%;
+  }
+  .msg-row.me {
+    align-self: flex-end;
+    align-items: flex-end;
+  }
+  .msg-row.keeper {
+    align-self: flex-start;
+    align-items: flex-start;
+  }
+  .msg-sender {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 0 4px 3px;
+  }
+  .bubble {
+    padding: 10px 13px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+  .msg-row.me .bubble {
+    background: var(--stalk);
+    color: var(--on-stalk);
+    border-bottom-right-radius: 5px;
+  }
+  .msg-row.keeper .bubble {
+    background: var(--mist-strong);
+    color: var(--ink);
+    border-bottom-left-radius: 5px;
+  }
+  .chat-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .chat-input {
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px 13px;
+    border: 1px solid var(--bamboo-line);
+    border-radius: 999px;
+    background: var(--mist-strong);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14.5px;
+    outline: none;
+  }
+  .chat-input:focus {
+    border-color: var(--stalk);
+    box-shadow: 0 0 0 3px var(--chip-bg);
+  }
+  .chat-send {
+    appearance: none;
+    border: none;
+    background: var(--stalk);
+    color: var(--on-stalk);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 46px;
+    padding: 0 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 120ms ease-out;
+  }
+  .chat-send:active { transform: scale(.96); }
+  .chat-sub-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--stalk);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Cute healing character card & full-screen bamboo leaf overlay */
+  .char-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0 6px;
+    gap: 8px;
+  }
+  .char-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: 6px;
+    cursor: pointer;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    transition: transform 180ms ease-out;
+  }
+  .char-btn:active { transform: scale(0.92); }
+  .char-svg {
+    width: 152px;
+    height: 152px;
+    overflow: visible;
+    animation: floatChar 3.8s ease-in-out infinite;
+    transform-origin: center bottom;
+  }
+  .char-btn.hop .char-svg {
+    animation: hopChar 520ms cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes floatChar {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-7px) rotate(1.2deg); }
+  }
+  @keyframes hopChar {
+    0% { transform: translateY(0) scale(1); }
+    35% { transform: translateY(-16px) scale(1.06, 0.94); }
+    70% { transform: translateY(2px) scale(0.96, 1.04); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  .char-hint {
+    appearance: none;
+    border: none;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--on-stalk);
+    background: var(--stalk);
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 140ms ease-out, opacity 140ms ease-out;
+  }
+  .char-hint:active { transform: scale(0.95); }
+  .pill-action-btn {
+    border-radius: 999px !important;
+    min-height: 46px;
+    padding: 0 26px;
+  }
+
+  /* Falling bamboo leaves layer */
+  .leaf-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    overflow: hidden;
+  }
+  /* Settled leaf canvas layer (physics collision + bottom pile-up inside comfort overlay) */
+  .leaf-physics-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .falling-leaf {
+    position: absolute;
+    top: -40px;
+    width: 24px;
+    height: 12px;
+    border-radius: 100% 0 100% 0;
+    background: linear-gradient(135deg, #6BB087 0%, #3E7B59 100%);
+    opacity: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    animation: leafFall var(--dur, 4.2s) ease-in var(--delay, 0s) forwards;
+  }
+  @media (prefers-color-scheme: dark) {
+    .falling-leaf {
+      background: linear-gradient(135deg, #A3E0BD 0%, #589F79 100%);
+    }
+  }
+  @keyframes leafFall {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, -10px, 0) rotate(var(--r0, 0deg));
+    }
+    12% { opacity: 0.92; }
+    50% {
+      opacity: 0.88;
+      transform: translate3d(var(--sway, 42px), 52vh, 0) rotate(calc(var(--r0, 0deg) + 180deg));
+    }
+    88% { opacity: 0.72; }
+    100% {
+      opacity: 0;
+      transform: translate3d(calc(var(--sway, 42px) * -0.5), 106vh, 0) rotate(calc(var(--r0, 0deg) + 340deg));
+    }
+  }
+
+  /* Full-screen comfort overlay with giant bamboo leaf card */
+  .comfort-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px calc(36px + env(safe-area-inset-bottom));
+    background: rgba(226, 238, 231, 0.90);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 560ms ease-out;
+  }
+  @media (prefers-color-scheme: dark) {
+    .comfort-overlay {
+      background: rgba(10, 20, 16, 0.90);
+    }
+  }
+  .comfort-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .overlay-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    transform: translateY(18px) scale(0.96);
+    transition: transform 640ms cubic-bezier(.22,1,.36,1);
+  }
+  .comfort-overlay.open .overlay-inner {
+    transform: translateY(0) scale(1);
+  }
+  .giant-leaf-card {
+    position: relative;
+    padding: 58px 46px 56px;
+    margin: 0 auto;
+    border-radius: 78% 10% 76% 12% / 58% 16% 60% 18%;
+    background: linear-gradient(150deg, #F6FBF7 0%, #D9EBDF 58%, #C4E0CE 100%);
+    box-shadow: 0 20px 44px rgba(32, 68, 50, 0.14), inset 0 0 0 1px rgba(45, 90, 67, 0.14);
+    overflow: hidden;
+  }
+  @media (prefers-color-scheme: dark) {
+    .giant-leaf-card {
+      background: linear-gradient(150deg, #254537 0%, #1B352A 62%, #152A21 100%);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(132, 202, 164, 0.22);
+    }
+  }
+  .giant-leaf-vein {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.22;
+  }
+  .giant-leaf-content {
+    position: relative;
+    z-index: 1;
+  }
+  .overlay-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--stalk);
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+  .overlay-quote {
+    margin: 0;
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 18.5px;
+    line-height: 1.62;
+    font-weight: 500;
+    color: var(--ink);
+    text-wrap: balance;
+    transition: opacity 240ms ease-out;
+  }
+  .overlay-quote.dim { opacity: 0; }
+  .overlay-actions {
+    margin-top: 24px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .leaf-btn {
+    appearance: none;
+    border: none;
+    min-height: 48px;
+    padding: 0 22px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 999px 10px 999px 10px;
+    transition: transform 140ms ease-out, opacity 160ms ease-out;
+  }
+  .leaf-btn:active { transform: scale(0.95); }
+  .leaf-btn-back {
+    background: var(--mist-strong);
+    color: var(--ink);
+    border: 1px solid var(--bamboo-line);
+    border-radius: 10px 999px 10px 999px;
+  }
+  .leaf-btn-next {
+    background: var(--stalk);
+    color: var(--on-stalk);
+  }
+  /* Ambient drifting leaves behind character */
+  .char-stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    padding: 16px 8px 14px;
+  }
+  .ambient-leaf {
+    position: absolute;
+    top: -18px;
+    width: 15px;
+    height: 7px;
+    border-radius: 100% 0 100% 0;
+    background: rgba(79, 143, 106, 0.34);
+    pointer-events: none;
+    animation: miniFall var(--mdur, 6s) linear var(--mdelay, 0s) infinite;
+  }
+  @keyframes miniFall {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+    15% { opacity: 0.85; }
+    85% { opacity: 0.65; }
+    100% { opacity: 0; transform: translate3d(var(--msway, 26px), 220px, 0) rotate(220deg); }
+  }
+
+  /* Typing indicator inside keeper chat */
+  .typing-dots {
+    display: inline-flex;
+    gap: 4px;
+    padding: 2px 2px;
+  }
+  .typing-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--muted);
+    animation: dotPulse 1.1s ease-in-out infinite;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.16s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.32s; }
+  @keyframes dotPulse {
+    0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+    40% { opacity: 1; transform: translateY(-3px); }
+  }
+  .quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .q-chip {
+    appearance: none;
+    border: none;
+    background: var(--chip-bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    min-height: 36px;
+    padding: 0 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .q-chip:active { transform: scale(.95); }
+  .chat-summary-card {
+    background: var(--chip-bg);
+    border: 1px solid var(--bamboo-line);
+    border-radius: 14px;
+    padding: 12px 13px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    width: 100%;
+    margin-top: 4px;
+  }
+  .chat-summary-title {
+    font-family: Hahmlet, Pretendard, serif;
+    font-weight: 600;
+    color: var(--stalk);
+    margin-bottom: 6px;
+  }
+  .chat-summary-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .chat-step-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .solo-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+    min-height: 38px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .solo-toggle input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 19px;
+    height: 19px;
+    border-radius: 6px;
+    border: 1.5px solid var(--muted);
+    background: var(--mist-strong);
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin: 0;
+    transition: background-color 140ms ease-out, border-color 140ms ease-out;
+  }
+  .solo-toggle input:checked {
+    background: var(--stalk);
+    border-color: var(--stalk);
+  }
+  .solo-toggle input:checked::after {
+    content: "";
+    position: absolute;
+    left: 5.5px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid var(--on-stalk);
+    border-width: 0 2.2px 2.2px 0;
+    transform: rotate(45deg);
+  }
+
+  /* Gentle falling leaves across the document background */
+  .bg-leaf {
+    position: absolute;
+    top: -24px;
+    width: 16px;
+    height: 7.5px;
+    border-radius: 100% 0 100% 0;
+    background: rgba(68, 128, 94, 0.34);
+    pointer-events: none;
+    animation: bgLeafFall var(--bdur, 11s) linear var(--bdelay, 0s) infinite;
+  }
+  @media (prefers-color-scheme: dark) {
+    .bg-leaf { background: rgba(132, 202, 164, 0.28); }
+  }
+  @keyframes bgLeafFall {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+    10% { opacity: 0.8; }
+    50% { opacity: 0.72; transform: translate3d(var(--bsway, 38px), 460px, 0) rotate(170deg); }
+    90% { opacity: 0.5; }
+    100% { opacity: 0; transform: translate3d(calc(var(--bsway, 38px) * -0.4), 920px, 0) rotate(330deg); }
+  }
+
+  /* Soundscape mixer toggle button & compact panel */
+  .sound-pill {
+    appearance: none;
+    border: 1px solid var(--bamboo-line);
+    background: var(--mist);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    min-height: 36px;
+    padding: 0 13px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: background-color 150ms ease-out, color 150ms ease-out, transform 120ms ease-out;
+  }
+  .sound-pill:active { transform: scale(.96); }
+  .sound-pill.on {
+    background: var(--stalk);
+    color: var(--on-stalk);
+    border-color: transparent;
+  }
+  .sound-panel {
+    background: var(--mist);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sound-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin: -4px 0 2px;
+    line-height: 1.45;
+  }
+  .sound-row {
+    display: grid;
+    grid-template-columns: 78px 1fr 38px;
+    align-items: center;
+    gap: 10px;
+  }
+  .s-toggle {
+    appearance: none;
+    border: none;
+    background: var(--chip-bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 38px;
+    padding: 0 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 140ms ease-out, color 140ms ease-out;
+  }
+  .s-toggle.on {
+    background: var(--stalk);
+    color: var(--on-stalk);
+  }
+  .s-slider {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--bamboo-line);
+    outline: none;
+    cursor: pointer;
+  }
+  .s-slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: var(--stalk);
+    cursor: pointer;
+    border: 2px solid var(--mist-strong);
+  }
+  .s-val {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 1-minute gentle action card */
+  .action-card {
+    background: var(--mist-strong);
+    border-radius: var(--radius-sm);
+    padding: 20px 18px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .action-cat {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--stalk);
+    background: var(--chip-bg);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .action-text {
+    margin: 0;
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink);
+    text-wrap: balance;
+    transition: opacity 200ms ease-out;
+  }
+  .action-text.dim { opacity: 0; }
+
+  /* Beige bamboo cylinder + horizontal folded white slip */
+  .tube-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0 4px;
+  }
+  .tube-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: 6px 12px 0;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: transform 150ms ease-out;
+  }
+  .tube-btn:active { transform: scale(0.95); }
+  .tube-svg {
+    width: 126px;
+    height: 148px;
+    overflow: visible;
+  }
+  .tube-btn.shake .tube-svg {
+    animation: tubeShake 460ms cubic-bezier(.36,.07,.19,.97);
+  }
+  @keyframes tubeShake {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-6deg); }
+    40% { transform: rotate(6deg); }
+    60% { transform: rotate(-4deg); }
+    80% { transform: rotate(3deg); }
+  }
+  .tube-caption {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .paper-slip {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: #FFFFFF;
+    color: #203128;
+    border-radius: 6px;
+    padding: 18px 22px;
+    text-align: center;
+    box-shadow: 0 10px 26px rgba(32, 58, 44, 0.12), inset 0 0 0 1px rgba(45, 90, 67, 0.10);
+    animation: slipUnfold 480ms cubic-bezier(.22,1,.36,1);
+    overflow: hidden;
+  }
+  .paper-slip::before,
+  .paper-slip::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(65, 107, 85, 0.12);
+    pointer-events: none;
+  }
+  .paper-slip::before { top: 50%; border-top: 1px dashed rgba(65, 107, 85, 0.14); background: none; }
+  .paper-slip::after { display: none; }
+  .paper-slip p {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 16.5px;
+    line-height: 1.62;
+    color: #1F3027;
+    text-wrap: balance;
+    transition: opacity 200ms ease-out;
+  }
+  .paper-slip p.dim { opacity: 0; }
+  @keyframes slipUnfold {
+    0% { opacity: 0; transform: translateY(16px) scaleY(0.25); }
+    100% { opacity: 1; transform: translateY(0) scaleY(1); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .paper-slip {
+      background: #F4F1EA;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+    }
+  }
+
+  /* Full-screen unfolded paper slip overlay (for 작은 쉼 꺼내기) */
+  .slip-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 52;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 22px calc(36px + env(safe-area-inset-bottom));
+    background: rgba(232, 236, 229, 0.90);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 520ms ease-out;
+  }
+  @media (prefers-color-scheme: dark) {
+    .slip-overlay {
+      background: rgba(12, 21, 17, 0.90);
+    }
+  }
+  .slip-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .slip-sheet-wrap {
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+  }
+  .unfold-sheet {
+    position: relative;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F0 49.5%, #EFE9DC 50%, #FFFFFF 50.5%, #FCFBF7 100%);
+    color: #1F3027;
+    border-radius: 8px;
+    padding: 46px 28px 44px;
+    box-shadow: 0 22px 48px rgba(38, 56, 44, 0.16), inset 0 0 0 1px rgba(180, 168, 146, 0.34);
+    transform: perspective(900px) rotateX(-78deg) scale(0.92);
+    transform-origin: center center;
+    opacity: 0;
+    transition: transform 640ms cubic-bezier(.22,1,.36,1), opacity 460ms ease-out;
+  }
+  .slip-overlay.open .unfold-sheet {
+    transform: perspective(900px) rotateX(0deg) scale(1);
+    opacity: 1;
+  }
+  .unfold-sheet.re-unfold {
+    animation: sheetReUnfold 640ms cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes sheetReUnfold {
+    0% { opacity: 0; transform: perspective(900px) rotateX(-82deg) scale(0.90) translateY(12px); }
+    100% { opacity: 1; transform: perspective(900px) rotateX(0deg) scale(1) translateY(0); }
+  }
+  .giant-leaf-card.swirl {
+    animation: leafWindFlutter 880ms cubic-bezier(.22,1,.36,1);
+    transform-origin: center center;
+  }
+  @keyframes leafWindFlutter {
+    0% {
+      opacity: 0;
+      transform: perspective(900px) translate3d(-92px, -54px, 0) rotateX(22deg) rotateY(16deg) rotate(-14deg) scale(0.84);
+    }
+    46% {
+      opacity: 1;
+      transform: perspective(900px) translate3d(10px, 8px, 0) rotateX(8deg) rotateY(6deg) rotate(2deg) scale(1.02);
+    }
+    74% {
+      transform: perspective(900px) translate3d(-4px, -2px, 0) rotateX(-3deg) rotateY(-2deg) rotate(-1deg) scale(1);
+    }
+    100% {
+      opacity: 1;
+      transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotate(0deg) scale(1);
+    }
+  }
+  .unfold-crease {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 50%;
+    border-top: 1px dashed rgba(154, 140, 118, 0.35);
+    pointer-events: none;
+  }
+  .unfold-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #5C7266;
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+  .unfold-text {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 20px;
+    line-height: 1.65;
+    font-weight: 500;
+    color: #1F3027;
+    text-wrap: balance;
+    transition: opacity 220ms ease-out;
+  }
+  .unfold-text.dim { opacity: 0; }
+  .slip-actions {
+    margin-top: 24px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="grove" aria-hidden="true">
+  <svg class="full-grove" viewBox="0 0 420 840" preserveAspectRatio="none" fill="none">
+    <!-- Organic asymmetric 5-stalk bamboo backdrop with edge-to-center mist fade -->
+    <path d="M16 840 Q28 520 22 0" stroke="var(--stalk)" stroke-width="15"/>
+    <path d="M96 840 Q84 520 74 0" stroke="var(--stalk-soft)" stroke-width="7.5"/>
+    <path d="M220 840 Q204 470 194 0" stroke="var(--stalk-soft)" stroke-width="6"/>
+    <path d="M316 840 Q306 520 322 0" stroke="var(--stalk)" stroke-width="8"/>
+    <path d="M402 840 Q390 520 388 0" stroke="var(--stalk)" stroke-width="13"/>
+    <path d="M22 200 Q72 164 118 178 Q74 208 22 200Z" fill="var(--stalk-soft)"/>
+    <path d="M84 520 Q130 488 168 502 Q128 528 84 520Z" fill="var(--stalk)"/>
+    <path d="M314 290 Q270 256 232 272 Q272 298 314 290Z" fill="var(--stalk-soft)"/>
+    <path d="M394 610 Q344 580 304 596 Q346 620 394 610Z" fill="var(--stalk)"/>
+  </svg>
+  <div class="bg-leaf" style="left:9%;--bdur:11s;--bdelay:0s;--bsway:44px"></div>
+  <div class="bg-leaf" style="left:24%;--bdur:13.5s;--bdelay:2.6s;--bsway:-36px"></div>
+  <div class="bg-leaf" style="left:41%;--bdur:10.4s;--bdelay:5.2s;--bsway:32px"></div>
+  <div class="bg-leaf" style="left:58%;--bdur:14.2s;--bdelay:1.4s;--bsway:-42px"></div>
+  <div class="bg-leaf" style="left:74%;--bdur:12.0s;--bdelay:3.8s;--bsway:36px"></div>
+  <div class="bg-leaf" style="left:89%;--bdur:11.2s;--bdelay:6.4s;--bsway:-30px"></div>
+  <div class="bg-leaf" style="left:16%;--bdur:15.0s;--bdelay:7.1s;--bsway:28px"></div>
+  <div class="bg-leaf" style="left:66%;--bdur:12.8s;--bdelay:8.5s;--bsway:-26px"></div>
+</div>
+
+<div class="wrap">
+  <header>
+    <h1>대 나 무 숲</h1>
+    <p class="whisper">여기선 잘하려고 애쓰지 않아도 괜찮아요.<br>그냥 지금 드는 마음을 그대로 놓아두세요.</p>
+    <button class="sound-pill" type="button" id="soundMenuBtn" aria-expanded="false" aria-controls="soundPanel">
+      <span id="soundPillText">숲 소리 켜기</span>
+    </button>
+  </header>
+
+  <section class="sound-panel hidden" id="soundPanel" aria-label="대나무숲 배경음 설정">
+    <div class="sound-row">
+      <button class="s-toggle" type="button" data-ch="wind">바람</button>
+      <input class="s-slider" type="range" min="0" max="100" value="40" data-vol="wind" aria-label="바람 소리 음량">
+      <span class="s-val" data-val="wind">40%</span>
+    </div>
+    <div class="sound-row">
+      <button class="s-toggle" type="button" data-ch="rain">빗소리</button>
+      <input class="s-slider" type="range" min="0" max="100" value="35" data-vol="rain" aria-label="빗소리 음량">
+      <span class="s-val" data-val="rain">35%</span>
+    </div>
+    <div class="sound-row">
+      <button class="s-toggle" type="button" data-ch="leaf">잎소리</button>
+      <input class="s-slider" type="range" min="0" max="100" value="30" data-vol="leaf" aria-label="잎소리 음량">
+      <span class="s-val" data-val="leaf">30%</span>
+    </div>
+  </section>
+
+  <nav class="modes" aria-label="대나무숲 기능 선택">
+    <button class="mode-btn" type="button" data-mode="vent">털어놓기</button>
+    <button class="mode-btn active" type="button" data-mode="breath">숲 둘러보기</button>
+    <button class="mode-btn" type="button" data-mode="notes">나의 숲</button>
+  </nav>
+
+  <!-- Vent mode -->
+  <section class="panel hidden" id="view-vent">
+    <h2>지금 마음은 어떤가요?</h2>
+    <p class="desc">‘바람에 날리기’는 어디에도 저장되지 않고 바로 흩어져요.<br>다시 꺼내 보고 싶은 마음만 ‘내 숲으로 보내기’로 남겨봐요.</p>
+
+    <div class="moods" id="moods" role="radiogroup" aria-label="오늘의 기분"></div>
+
+    <div class="sheet" id="sheet">
+      <textarea id="ventText" placeholder="아무 말이나 좋아요. 답답한 일, 서운한 말, 괜히 지치는 이유를 그대로 적어 보세요."></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-soft pill-action-btn" type="button" id="saveBtn">나의 숲으로 보내기</button>
+      <button class="btn btn-primary pill-action-btn" type="button" id="blowBtn">바람에 날리기</button>
+    </div>
+
+    <div class="echo hidden" id="echoBox"></div>
+  </section>
+
+  <!-- Quiet Forest Keeper space (in-memory only, vanishes on reopen) -->
+  <section class="panel hidden" id="view-chat">
+    <div class="chat-head">
+      <h2>숲지기에게 털어놓기</h2>
+      <button class="chat-clear" type="button" id="chatClearBtn">비우기</button>
+    </div>
+    <p class="desc">숲지기는 섣불리 조언하거나 캐묻지 않고, 그저 묵묵히 들어 주는 대나무숲의 관리인이에요. 이곳을 방문할 때마다 매번 다른 숲지기가 당신의 이야기를 들어줄 거예요.</p>
+    <div class="chat-log" id="chatLog" aria-live="polite"></div>
+    <label class="solo-toggle">
+      <input type="checkbox" id="soloCheck">
+      <span>혼잣말하기</span>
+    </label>
+    <form class="chat-form" id="chatForm">
+      <input class="chat-input" type="text" id="chatInput" placeholder="마음에 담아 둔 말, 편하게 놓아두세요" autocomplete="off">
+      <button class="chat-send" type="submit" style="border-radius:999px;">전송</button>
+    </form>
+  </section>
+
+  <!-- Gentle reflection helper -->
+  <section class="panel hidden" id="view-reflect">
+    <h2>살짝 정리해 보기</h2>
+    <p class="desc">마음이 복잡할 때 세 줄만 적어 두면 생각이 한결 가벼워져요.</p>
+    <div class="prompts">
+      <label class="p-label">지금 내 마음을 한 단어로 말한다면?
+        <input class="p-input" type="text" id="q1" placeholder="예: 억울함, 버거움, 그냥 멍함">
+      </label>
+      <label class="p-label">지금 내가 바꿀 수 있는 작은 것 하나는?
+        <input class="p-input" type="text" id="q2" placeholder="예: 오늘은 일찍 씻고 눕기">
+      </label>
+      <label class="p-label">친한 친구에게 해 주듯, 오늘 나에게 한마디
+        <input class="p-input" type="text" id="q3" placeholder="예: 오늘 여기까지 버틴 것도 충분해">
+      </label>
+      <button class="btn btn-soft btn-full pill-action-btn" type="button" id="saveReflectBtn">나의 숲으로 보내기</button>
+    </div>
+  </section>
+
+  <!-- Daily comfort quote picker with cute chubby healing character (above breathing in breath tab) -->
+  <section class="panel" id="view-comfort">
+    <h2>위로 한 잎</h2>
+    <p class="desc">대나무숲에서 떨어지는 대나무 잎을 잡아 보세요.</p>
+    <div class="char-stage" id="charStage">
+      <div class="ambient-leaf" style="left:14%;--mdur:5.8s;--mdelay:0s;--msway:22px"></div>
+      <div class="ambient-leaf" style="left:36%;--mdur:6.6s;--mdelay:1.8s;--msway:-18px"></div>
+      <div class="ambient-leaf" style="left:72%;--mdur:5.4s;--mdelay:0.9s;--msway:26px"></div>
+      <div class="ambient-leaf" style="left:86%;--mdur:6.9s;--mdelay:2.7s;--msway:-24px"></div>
+      <button class="char-btn" type="button" id="charBtn" aria-label="대나무숲에서 떨어지는 대나무 잎 잡기">
+        <svg class="char-svg" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Soft ground shadow -->
+          <ellipse cx="90" cy="158" rx="46" ry="8.5" fill="rgba(45,90,67,0.13)"/>
+          <!-- Tiny round ears (cute dumpling bear/panda spirit) -->
+          <circle cx="54" cy="64" r="14" fill="#DCE9E1" stroke="#C5D9CD" stroke-width="2"/>
+          <circle cx="126" cy="64" r="14" fill="#DCE9E1" stroke="#C5D9CD" stroke-width="2"/>
+          <circle cx="54" cy="64" r="7" fill="#F6D5D5" opacity="0.65"/>
+          <circle cx="126" cy="64" r="7" fill="#F6D5D5" opacity="0.65"/>
+          <!-- Chubby round body -->
+          <circle cx="90" cy="102" r="52" fill="#FBFDFB" stroke="#CFE0D5" stroke-width="2.5"/>
+          <!-- Warm soft tummy -->
+          <ellipse cx="90" cy="118" rx="34" ry="26" fill="#EEF5F0"/>
+          <!-- Little bamboo sprout resting gently on head -->
+          <path d="M90 50 C81 33 65 30 61 38 C69 47 81 50 90 50Z" fill="#6BB087"/>
+          <path d="M90 50 C98 35 113 33 117 40 C109 48 98 50 90 50Z" fill="#468562"/>
+          <!-- Cozy happy curved eyes -->
+          <path d="M65 95 Q72 88 79 95" stroke="#2D4238" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M101 95 Q108 88 115 95" stroke="#2D4238" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Big soft rosy cheeks -->
+          <ellipse cx="56" cy="106" rx="9" ry="5.5" fill="#F8BFC1" opacity="0.72"/>
+          <ellipse cx="124" cy="106" rx="9" ry="5.5" fill="#F8BFC1" opacity="0.72"/>
+          <!-- Sweet tiny mouth -->
+          <path d="M84 106 Q90 112 96 106" stroke="#2D4238" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Cozy arms hugging a floating bamboo leaf close to heart -->
+          <ellipse cx="64" cy="126" rx="11" ry="8.5" transform="rotate(-18 64 126)" fill="#FBFDFB" stroke="#CFE0D5" stroke-width="2"/>
+          <ellipse cx="116" cy="126" rx="11" ry="8.5" transform="rotate(18 116 126)" fill="#FBFDFB" stroke="#CFE0D5" stroke-width="2"/>
+          <!-- Heart-side bamboo leaf -->
+          <g transform="rotate(-18 90 128)">
+            <path d="M72 132 C84 114 104 112 114 122 C102 138 82 140 72 132Z" fill="#5BA67C"/>
+            <path d="M76 131 Q92 124 109 123" stroke="#ECF5EF" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </button>
+      <button class="char-hint" type="button" id="charHintBtn">떨어지는 대나무 잎 잡기</button>
+    </div>
+  </section>
+
+  <!-- Falling leaves container -->
+  <div class="leaf-layer" id="leafLayer" aria-hidden="true"></div>
+
+  <!-- Full-screen fade-in giant bamboo leaf quote overlay -->
+  <div class="comfort-overlay" id="comfortOverlay" role="dialog" aria-modal="true" aria-label="위로 한 잎">
+    <div class="overlay-grove" aria-hidden="true">
+      <svg class="full-grove" viewBox="0 0 420 840" preserveAspectRatio="none" fill="none">
+        <!-- Organic asymmetric 5-stalk bamboo backdrop -->
+        <path d="M16 840 Q28 520 22 0" stroke="var(--stalk)" stroke-width="15"/>
+        <path d="M96 840 Q84 520 74 0" stroke="var(--stalk-soft)" stroke-width="7.5"/>
+        <path d="M220 840 Q204 470 194 0" stroke="var(--stalk-soft)" stroke-width="6"/>
+        <path d="M316 840 Q306 520 322 0" stroke="var(--stalk)" stroke-width="8"/>
+        <path d="M402 840 Q390 520 388 0" stroke="var(--stalk)" stroke-width="13"/>
+        <path d="M22 200 Q72 164 118 178 Q74 208 22 200Z" fill="var(--stalk-soft)"/>
+        <path d="M84 520 Q130 488 168 502 Q128 528 84 520Z" fill="var(--stalk)"/>
+        <path d="M314 290 Q270 256 232 272 Q272 298 314 290Z" fill="var(--stalk-soft)"/>
+        <path d="M394 610 Q344 580 304 596 Q346 620 394 610Z" fill="var(--stalk)"/>
+      </svg>
+    </div>
+    <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;" aria-hidden="true">
+      <div class="bg-leaf" style="left:8%;--bdur:11s;--bdelay:0s;--bsway:44px"></div>
+      <div class="bg-leaf" style="left:22%;--bdur:13.5s;--bdelay:-3.2s;--bsway:-36px"></div>
+      <div class="bg-leaf" style="left:39%;--bdur:10.4s;--bdelay:-6.1s;--bsway:32px"></div>
+      <div class="bg-leaf" style="left:57%;--bdur:14.2s;--bdelay:-1.8s;--bsway:-42px"></div>
+      <div class="bg-leaf" style="left:74%;--bdur:12.0s;--bdelay:-4.4s;--bsway:36px"></div>
+      <div class="bg-leaf" style="left:89%;--bdur:11.2s;--bdelay:-7.5s;--bsway:-30px"></div>
+    </div>
+    <div class="overlay-inner">
+      <div class="giant-leaf-card">
+        <svg class="giant-leaf-vein" viewBox="0 0 400 240" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <!-- Graceful wide-spaced bamboo parallel veins (평행맥) -->
+          <path d="M16 222 Q198 118 384 20" stroke="var(--stalk)" stroke-width="2.0" stroke-linecap="round" opacity="0.88"/>
+          <!-- Upper veins (wider spacing) -->
+          <path d="M24 206 Q180 86 368 20" stroke="var(--stalk)" stroke-width="0.95" stroke-linecap="round" opacity="0.50"/>
+          <path d="M44 182 Q158 56 344 22" stroke="var(--stalk)" stroke-width="0.8" stroke-linecap="round" opacity="0.34"/>
+          <path d="M84 146 Q142 36 306 28" stroke="var(--stalk)" stroke-width="0.7" stroke-linecap="round" opacity="0.22"/>
+          <!-- Lower veins (wider spacing) -->
+          <path d="M30 226 Q216 146 376 30" stroke="var(--stalk)" stroke-width="0.95" stroke-linecap="round" opacity="0.50"/>
+          <path d="M64 226 Q234 176 356 48" stroke="var(--stalk)" stroke-width="0.8" stroke-linecap="round" opacity="0.34"/>
+          <path d="M114 218 Q248 198 326 78" stroke="var(--stalk)" stroke-width="0.7" stroke-linecap="round" opacity="0.22"/>
+        </svg>
+        <div class="giant-leaf-content">
+          <div class="overlay-label">위로 한 잎</div>
+          <p class="overlay-quote" id="overlayQuote"></p>
+        </div>
+      </div>
+      <div class="overlay-actions">
+        <button class="leaf-btn leaf-btn-back" type="button" id="overlayCloseBtn">숲으로 돌아가기</button>
+        <button class="leaf-btn leaf-btn-next" type="button" id="overlayNextBtn">다른 잎 잡기</button>
+      </div>
+    </div>
+    <canvas class="leaf-physics-canvas" id="leafPhysicsCanvas" aria-hidden="true"></canvas>
+  </div>
+
+  <!-- Breathing mode -->
+  <section class="panel" id="view-breath">
+    <h2>4 · 7 · 8 숨 고르기</h2>
+    <p class="desc">4초 동안 천천히 들이마시고, 7초 멈췄다가, 8초 동안 길게 내쉬어요. 어깨 힘을 빼고 따라 해 보세요.</p>
+    <div class="breath-wrap">
+      <div class="circle-stage">
+        <div class="ring" id="breathRing"></div>
+        <div class="core">
+          <div class="phase" id="breathPhase">준비</div>
+          <div class="sec" id="breathSec">4-7-8</div>
+        </div>
+      </div>
+      <button class="btn btn-primary pill-action-btn" type="button" id="breathBtn" style="min-width:168px;">호흡 시작</button>
+    </div>
+  </section>
+
+  <!-- 1-minute gentle rest drawn from a pale beige bamboo cylinder (opens full-screen unfolded slip) -->
+  <section class="panel" id="view-action">
+    <h2>작은 쉼 꺼내기</h2>
+    <p class="desc">꺼낸 종이에 적힌 대로 잠시 쉬어 봐요.</p>
+    <div class="tube-stage">
+      <button class="tube-btn" type="button" id="actionBtn" aria-label="대나무 통을 눌러 작은 쉼 쪽지 꺼내기">
+        <svg class="tube-svg" viewBox="0 0 160 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Soft grounded shadow tucked snugly under the woven slats -->
+          <ellipse cx="80" cy="148" rx="45" ry="6.5" fill="rgba(75,92,70,0.18)"/>
+          <!-- Back half of bamboo rim (warm pale inner wall, NO black liner) -->
+          <ellipse cx="80" cy="54" rx="46" ry="12" fill="#C9BA9E" stroke="#B7A688" stroke-width="1.4"/>
+          <ellipse cx="80" cy="55" rx="41" ry="9" fill="#B5A486" opacity="0.62"/>
+          <!-- Back layer of folded paper slips for a plush, generous bamboo bucket -->
+          <g transform="rotate(-22 46 56)">
+            <rect x="36" y="24" width="19" height="84" rx="2" fill="#F2EFE8" stroke="#D5CEC0" stroke-width="1.2"/>
+          </g>
+          <g transform="rotate(-2 78 52)">
+            <rect x="68" y="18" width="20" height="94" rx="2" fill="#F4F1EA" stroke="#D5CEC0" stroke-width="1.2"/>
+          </g>
+          <g transform="rotate(22 114 56)">
+            <rect x="104" y="25" width="19" height="82" rx="2" fill="#F2EFE8" stroke="#D5CEC0" stroke-width="1.2"/>
+          </g>
+          <!-- Folded white fortune paper slips reaching deep inside the woven bamboo basket -->
+          <g transform="rotate(-14 52 52)">
+            <rect x="42" y="16" width="20" height="96" rx="2" fill="#FFFFFF" stroke="#D8D1C4" stroke-width="1.3"/>
+            <line x1="47" y1="26" x2="57" y2="26" stroke="#CFC7B8" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+          <g transform="rotate(-5 68 50)">
+            <rect x="58" y="11" width="21" height="106" rx="2" fill="#FCFBF8" stroke="#D8D1C4" stroke-width="1.3"/>
+            <line x1="63" y1="21" x2="74" y2="21" stroke="#CFC7B8" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="63" y1="27" x2="72" y2="27" stroke="#CFC7B8" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+          <g transform="rotate(5 88 50)">
+            <rect x="78" y="10" width="22" height="108" rx="2" fill="#FFFFFF" stroke="#D8D1C4" stroke-width="1.3"/>
+            <line x1="83" y1="20" x2="95" y2="20" stroke="#CFC7B8" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+          <g transform="rotate(15 106 54)">
+            <rect x="96" y="18" width="19" height="94" rx="2" fill="#FAF8F3" stroke="#D8D1C4" stroke-width="1.3"/>
+            <line x1="101" y1="28" x2="110" y2="28" stroke="#CFC7B8" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+          <!-- Individual vertical split pale-beige bamboo slats wrapping the front -->
+          <g id="slats">
+            <rect x="34" y="54" width="9" height="90" rx="4" fill="#CFC0A4" stroke="#B7A688" stroke-width="0.9"/>
+            <rect x="43" y="57" width="9.5" height="91" rx="4" fill="#DED1B7" stroke="#BFAEA0" stroke-opacity="0.55" stroke-width="0.9"/>
+            <rect x="52.5" y="59" width="9.5" height="92" rx="4" fill="#E8DEC7" stroke="#C5B69A" stroke-width="0.9"/>
+            <rect x="62" y="60.5" width="9.5" height="92" rx="4" fill="#EFE6D3" stroke="#C8B99D" stroke-width="0.9"/>
+            <rect x="71.5" y="61" width="9.5" height="92.5" rx="4" fill="#F2EAD8" stroke="#C8B99D" stroke-width="0.9"/>
+            <rect x="81" y="61" width="9.5" height="92.5" rx="4" fill="#EDE4CF" stroke="#C6B69A" stroke-width="0.9"/>
+            <rect x="90.5" y="60" width="9.5" height="92" rx="4" fill="#E4D8BE" stroke="#C2B295" stroke-width="0.9"/>
+            <rect x="100" y="58.5" width="9.5" height="91" rx="4" fill="#DACCB0" stroke="#BFAEA0" stroke-opacity="0.6" stroke-width="0.9"/>
+            <rect x="109.5" y="56.5" width="9.5" height="90" rx="4" fill="#D1C2A5" stroke="#B8A789" stroke-width="0.9"/>
+            <rect x="118.5" y="54" width="7.5" height="88" rx="3.5" fill="#C6B698" stroke="#AE9D7F" stroke-width="0.9"/>
+          </g>
+          <!-- Subtle bamboo joint/node marks across slats -->
+          <path d="M35 88 Q80 96 125 88" stroke="#C3B395" stroke-width="1.3" opacity="0.55" fill="none"/>
+          <path d="M35 121 Q80 129 125 121" stroke="#C3B395" stroke-width="1.3" opacity="0.55" fill="none"/>
+          <!-- Two horizontal woven bamboo/rattan hoop bands tying the slats -->
+          <path d="M32 70 Q80 82 128 70" stroke="#DFD2B8" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+          <path d="M32 70 Q80 82 128 70" stroke="#BFAEA0" stroke-opacity="0.7" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <path d="M32 135 Q80 147 128 135" stroke="#DFD2B8" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+          <path d="M32 135 Q80 147 128 135" stroke="#BFAEA0" stroke-opacity="0.7" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+        </svg>
+      </button>
+      <div class="tube-caption" id="tubeCaption">대나무 통을 톡 눌러 꺼내 보세요</div>
+    </div>
+  </section>
+
+  <!-- Full-screen unfolded white paper slip overlay -->
+  <div class="slip-overlay" id="slipOverlay" role="dialog" aria-modal="true" aria-label="작은 쉼 꺼내기">
+    <div class="overlay-grove" aria-hidden="true">
+      <svg class="full-grove" viewBox="0 0 420 840" preserveAspectRatio="none" fill="none">
+        <path d="M16 840 Q28 520 22 0" stroke="var(--stalk)" stroke-width="15"/>
+        <path d="M96 840 Q84 520 74 0" stroke="var(--stalk-soft)" stroke-width="7.5"/>
+        <path d="M220 840 Q204 470 194 0" stroke="var(--stalk-soft)" stroke-width="6"/>
+        <path d="M316 840 Q306 520 322 0" stroke="var(--stalk)" stroke-width="8"/>
+        <path d="M402 840 Q390 520 388 0" stroke="var(--stalk)" stroke-width="13"/>
+        <path d="M22 200 Q72 164 118 178 Q74 208 22 200Z" fill="var(--stalk-soft)"/>
+        <path d="M84 520 Q130 488 168 502 Q128 528 84 520Z" fill="var(--stalk)"/>
+        <path d="M314 290 Q270 256 232 272 Q272 298 314 290Z" fill="var(--stalk-soft)"/>
+        <path d="M394 610 Q344 580 304 596 Q346 620 394 610Z" fill="var(--stalk)"/>
+      </svg>
+    </div>
+    <div class="slip-sheet-wrap" style="position:relative;z-index:2;">
+      <div class="unfold-sheet">
+        <div class="unfold-crease" aria-hidden="true"></div>
+        <div class="unfold-label">작은 쉼 한 장</div>
+        <p class="unfold-text" id="actionText"></p>
+      </div>
+      <div class="slip-actions">
+        <button class="leaf-btn leaf-btn-back" type="button" id="slipCloseBtn">숲으로 돌아가기</button>
+        <button class="leaf-btn leaf-btn-next" type="button" id="slipNextBtn">다른 종이 꺼내기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Forest mode (calendar + filter + bulk delete) -->
+  <section class="panel hidden" id="view-notes">
+    <div class="forest-head">
+      <h2>나의 숲</h2>
+    </div>
+    <p class="desc">숲으로 보낸 날엔 초록색 잎이 도착해 있어요.</p>
+
+    <div class="cal-card" aria-label="기록 달력">
+      <div class="cal-nav">
+        <button class="cal-arrow" type="button" id="calPrev" aria-label="이전 달">‹</button>
+        <div class="cal-title" id="calTitle"></div>
+        <button class="cal-arrow" type="button" id="calNext" aria-label="다음 달">›</button>
+      </div>
+      <div class="cal-dow">
+        <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 10px;">
+      <p class="desc" style="margin:0;flex:1;min-width:0;font-size:12.5px;line-height:1.45;">날짜나 감정을 눌러 골라 보고,<br>여러 개를 한 번에 비울 수 있어요.</p>
+      <button class="chat-clear" type="button" id="bulkToggleBtn" style="flex:0 0 auto;">선택 삭제</button>
+    </div>
+
+    <div class="filter-bar" id="forestFilters"></div>
+
+    <div class="bulk-bar hidden" id="bulkBar">
+      <span class="bulk-info" id="bulkInfo">0개 선택됨</span>
+      <div class="bulk-btns">
+        <button class="mini-btn" type="button" id="bulkAllBtn">전체 선택</button>
+        <button class="mini-btn danger" type="button" id="bulkDelBtn">선택 지우기</button>
+      </div>
+    </div>
+
+    <div class="note-list" id="noteList"></div>
+  </section>
+
+  <p class="care-note">
+    대나무숲은 마음을 정리하는 개인 공간이에요.<br>
+    전문 상담·치료를 대신하지 않아요.<br>
+    많이 버겁거나 도움이 필요할 땐 24시간 자살예방상담전화 <span class="care-num">109</span>,<br>
+    긴급할 땐 <span class="care-num">119</span>·<span class="care-num">112</span>에 바로 연락할 수 있어요.
+  </p>
+</div>
+
+<script>
+(function () {
+  var MOODS = ['답답함', '불안', '지침', '서운함', '화남', '멍함', '괜찮아짐', '고마움'];
+
+  var ECHOES = {
+    '답답함': '꾹꾹 눌러 담느라 정말 애쓰셨어요. 여기 털어낸 만큼 숨통이 조금 트였으면 좋겠어요.',
+    '불안': '아직 일어나지 않은 일까지 혼자 다 감당하지 않아도 돼요. 지금은 눈앞의 한 숨만 챙겨 봐요.',
+    '지침': '충분히 오래 버텼어요. 오늘은 해결보다 그냥 쉬는 게 제일 먼저여도 괜찮아요.',
+    '서운함': '그만큼 진심이 있었으니까 서운한 거예요. 내 마음이 이상한 게 아니에요.',
+    '화남': '화나는 마음을 억지로 착하게 포장하지 않아도 돼요. 여기서 다 내보내고 나면 한결 식을 거예요.',
+    '멍함': '생각이 안 돌아갈 땐 그냥 안 돌아가는 대로 두어도 돼요. 뇌도 잠깐 숨 쉬는 중일 거예요.',
+    '괜찮아짐': '조금이라도 괜찮아진 순간을 알아챈 것, 진짜 잘하셨어요. 이 온도 오래 간직하세요.',
+    '고마움': '작은 고마움 하나가 하루를 꽤 단단하게 지켜 줘요. 오늘 마음이 따뜻하게 남기를요.',
+    default: '바람에 실어 잘 보냈어요. 다 말하고 나니 조금은 가벼워졌을까요?'
+  };
+
+  var STORE = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} },
+    keys: function () {
+      var out = [];
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k) out.push(k);
+        }
+      } catch (e) {}
+      return out;
+    }
+  };
+
+  var selectedMood = '';
+  var moodsBox = document.getElementById('moods');
+  MOODS.forEach(function (m) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'mood';
+    b.textContent = m;
+    b.addEventListener('click', function () {
+      selectedMood = selectedMood === m ? '' : m;
+      moodsBox.querySelectorAll('.mood').forEach(function (el) {
+        el.classList.toggle('active', el.textContent === selectedMood);
+      });
+    });
+    moodsBox.appendChild(b);
+  });
+
+  function showEcho(msg) {
+    var box = document.getElementById('echoBox');
+    box.textContent = msg;
+    box.classList.remove('hidden');
+  }
+
+  function formatNow(ts) {
+    var d = new Date(ts);
+    var m = d.getMonth() + 1;
+    var day = d.getDate();
+    var h = String(d.getHours()).padStart(2, '0');
+    var min = String(d.getMinutes()).padStart(2, '0');
+    return m + '월 ' + day + '일 ' + h + ':' + min;
+  }
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  // Blow away (never saved)
+  var ventText = document.getElementById('ventText');
+  var sheet = document.getElementById('sheet');
+  document.getElementById('blowBtn').addEventListener('click', function () {
+    var txt = ventText.value.trim();
+    if (!txt && !selectedMood) {
+      ventText.focus();
+      return;
+    }
+    sheet.classList.add('fading');
+    var moodNow = selectedMood;
+    setTimeout(function () {
+      ventText.value = '';
+      sheet.classList.remove('fading');
+      showEcho(ECHOES[moodNow] || ECHOES.default);
+    }, 680);
+  });
+
+  // Save vent note
+  document.getElementById('saveBtn').addEventListener('click', function () {
+    var txt = ventText.value.trim();
+    if (!txt) {
+      ventText.focus();
+      return;
+    }
+    var ts = Date.now();
+    var rec = { ts: ts, mood: selectedMood || '기록', text: txt, kind: 'vent' };
+    STORE.set('note_' + ts, JSON.stringify(rec));
+    ventText.value = '';
+    showEcho('나의 숲으로 조용히 보내 두었어요. ' + (ECHOES[selectedMood] || '언제든 다시 꺼내 볼 수 있어요.'));
+    renderNotes();
+  });
+
+  // Save 3-line reflection
+  document.getElementById('saveReflectBtn').addEventListener('click', function () {
+    var a = document.getElementById('q1').value.trim();
+    var b = document.getElementById('q2').value.trim();
+    var c = document.getElementById('q3').value.trim();
+    if (!a && !b && !c) {
+      document.getElementById('q1').focus();
+      return;
+    }
+    var lines = [];
+    if (a) lines.push('지금 마음: ' + a);
+    if (b) lines.push('할 수 있는 것: ' + b);
+    if (c) lines.push('나에게 한마디: ' + c);
+    var ts = Date.now();
+    STORE.set('note_' + ts, JSON.stringify({
+      ts: ts,
+      mood: '마음 정리',
+      text: lines.join('\n'),
+      kind: 'reflect'
+    }));
+    document.getElementById('q1').value = '';
+    document.getElementById('q2').value = '';
+    document.getElementById('q3').value = '';
+    showEcho('세 줄 마음 정리를 남겨 뒀어요. 생각보다 꽤 잘 챙기고 계세요.');
+    renderNotes();
+  });
+
+  // My Forest: calendar + filters + bulk delete
+  var nowDate = new Date();
+  var calYear = nowDate.getFullYear();
+  var calMonth = nowDate.getMonth();
+  var selectedDateKey = '';
+  var selectedMoodFilter = '전체';
+  var bulkMode = false;
+  var pickedKeys = {};
+  var confirmBulkArmed = false;
+
+  function dateKeyOf(ts) {
+    var d = new Date(ts);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function loadAllNotes() {
+    var entries = [];
+    STORE.keys().forEach(function (k) {
+      if (k.indexOf('note_') === 0) {
+        try {
+          var d = JSON.parse(STORE.get(k));
+          if (d) entries.push({ key: k, data: d });
+        } catch (e) {}
+      }
+    });
+    entries.sort(function (a, b) { return (b.data.ts || 0) - (a.data.ts || 0); });
+    return entries;
+  }
+
+  function getFilteredNotes(all) {
+    return all.filter(function (e) {
+      if (selectedDateKey && dateKeyOf(e.data.ts) !== selectedDateKey) return false;
+      if (selectedMoodFilter !== '전체' && (e.data.mood || '기록') !== selectedMoodFilter) return false;
+      return true;
+    });
+  }
+
+  function renderCalendar(all) {
+    var dots = {};
+    all.forEach(function (e) { dots[dateKeyOf(e.data.ts)] = true; });
+    document.getElementById('calTitle').textContent = calYear + '년 ' + (calMonth + 1) + '월';
+    var grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+
+    var firstDay = new Date(calYear, calMonth, 1).getDay();
+    var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+    var todayKey = dateKeyOf(Date.now());
+
+    for (var i = 0; i < firstDay; i++) {
+      var pad = document.createElement('div');
+      grid.appendChild(pad);
+    }
+    for (var day = 1; day <= daysInMonth; day++) {
+      (function (dnum) {
+        var key = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-' + String(dnum).padStart(2, '0');
+        var cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'cal-cell' +
+          (key === todayKey ? ' today' : '') +
+          (dots[key] ? ' has-note' : '') +
+          (selectedDateKey === key ? ' selected' : '');
+        cell.innerHTML = '<span>' + dnum + '</span><span class="cal-dot"></span>';
+        cell.addEventListener('click', function () {
+          selectedDateKey = selectedDateKey === key ? '' : key;
+          pickedKeys = {};
+          confirmBulkArmed = false;
+          renderNotes();
+        });
+        grid.appendChild(cell);
+      })(day);
+    }
+  }
+
+  function renderFilters(all) {
+    var bar = document.getElementById('forestFilters');
+    bar.innerHTML = '';
+    if (selectedDateKey) {
+      var clearDay = document.createElement('button');
+      clearDay.type = 'button';
+      clearDay.className = 'f-chip active';
+      var parts = selectedDateKey.split('-');
+      clearDay.textContent = Number(parts[1]) + '월 ' + Number(parts[2]) + '일 ×';
+      clearDay.addEventListener('click', function () {
+        selectedDateKey = '';
+        pickedKeys = {};
+        confirmBulkArmed = false;
+        renderNotes();
+      });
+      bar.appendChild(clearDay);
+    }
+    var moodSet = { '전체': true };
+    all.forEach(function (e) { moodSet[e.data.mood || '기록'] = true; });
+    Object.keys(moodSet).forEach(function (m) {
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'f-chip' + (selectedMoodFilter === m ? ' active' : '');
+      chip.textContent = m;
+      chip.addEventListener('click', function () {
+        selectedMoodFilter = m;
+        pickedKeys = {};
+        confirmBulkArmed = false;
+        renderNotes();
+      });
+      bar.appendChild(chip);
+    });
+  }
+
+  function updateBulkBar(filtered) {
+    var bar = document.getElementById('bulkBar');
+    var toggleBtn = document.getElementById('bulkToggleBtn');
+    toggleBtn.textContent = bulkMode ? '완료' : '선택 삭제';
+    bar.classList.toggle('hidden', !bulkMode);
+    var count = Object.keys(pickedKeys).length;
+    document.getElementById('bulkInfo').textContent = count + '개 선택됨';
+    var delBtn = document.getElementById('bulkDelBtn');
+    delBtn.textContent = confirmBulkArmed ? ('정말 ' + count + '개 지우기') : '선택 지우기';
+    delBtn.disabled = count === 0;
+    delBtn.style.opacity = count === 0 ? '0.45' : '1';
+    document.getElementById('bulkAllBtn').textContent =
+      (filtered.length > 0 && count === filtered.length) ? '선택 해제' : '전체 선택';
+  }
+
+  function renderNotes() {
+    var all = loadAllNotes();
+    renderCalendar(all);
+    renderFilters(all);
+    var filtered = getFilteredNotes(all);
+    updateBulkBar(filtered);
+
+    var box = document.getElementById('noteList');
+    if (filtered.length === 0) {
+      box.innerHTML = '<div class="empty">' + (selectedDateKey || selectedMoodFilter !== '전체'
+        ? '고른 조건에 맞는 기록이 없어요.'
+        : '아직 나의 숲에 도착한 기록이 없어요.<br>‘나의 숲으로 보내기’를 누르면 여기에 차곡차곡 쌓여요.') + '</div>';
+      return;
+    }
+    box.innerHTML = '';
+    filtered.forEach(function (e) {
+      var d = e.data;
+      var isPicked = !!pickedKeys[e.key];
+      var card = document.createElement('div');
+      card.className = 'note' + (bulkMode ? ' select-mode' : '') + (isPicked ? ' picked' : '');
+      var innerHtml =
+        '<div class="note-main">' +
+          '<div class="note-top">' +
+            '<div class="note-meta">' +
+              '<span class="pill">' + escapeHtml(d.mood || '기록') + '</span>' +
+              '<span>' + escapeHtml(formatNow(d.ts)) + '</span>' +
+            '</div>' +
+            (bulkMode ? '' : '<button class="del-btn" type="button">지우기</button>') +
+          '</div>' +
+          '<div class="note-text">' + escapeHtml(d.text || '') + '</div>' +
+        '</div>';
+      if (bulkMode) {
+        card.innerHTML =
+          '<div class="note-chk"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+          innerHtml;
+        card.addEventListener('click', function () {
+          confirmBulkArmed = false;
+          if (pickedKeys[e.key]) delete pickedKeys[e.key];
+          else pickedKeys[e.key] = true;
+          renderNotes();
+        });
+      } else {
+        card.innerHTML = innerHtml;
+        card.querySelector('.del-btn').addEventListener('click', function () {
+          STORE.del(e.key);
+          renderNotes();
+        });
+      }
+      box.appendChild(card);
+    });
+  }
+
+  document.getElementById('calPrev').addEventListener('click', function () {
+    calMonth--;
+    if (calMonth < 0) { calMonth = 11; calYear--; }
+    renderNotes();
+  });
+  document.getElementById('calNext').addEventListener('click', function () {
+    calMonth++;
+    if (calMonth > 11) { calMonth = 0; calYear++; }
+    renderNotes();
+  });
+  document.getElementById('bulkToggleBtn').addEventListener('click', function () {
+    bulkMode = !bulkMode;
+    pickedKeys = {};
+    confirmBulkArmed = false;
+    renderNotes();
+  });
+  document.getElementById('bulkAllBtn').addEventListener('click', function () {
+    var filtered = getFilteredNotes(loadAllNotes());
+    confirmBulkArmed = false;
+    if (Object.keys(pickedKeys).length === filtered.length) {
+      pickedKeys = {};
+    } else {
+      pickedKeys = {};
+      filtered.forEach(function (e) { pickedKeys[e.key] = true; });
+    }
+    renderNotes();
+  });
+  document.getElementById('bulkDelBtn').addEventListener('click', function () {
+    var keys = Object.keys(pickedKeys);
+    if (keys.length === 0) return;
+    if (!confirmBulkArmed) {
+      confirmBulkArmed = true;
+      updateBulkBar(getFilteredNotes(loadAllNotes()));
+      return;
+    }
+    keys.forEach(function (k) { STORE.del(k); });
+    pickedKeys = {};
+    confirmBulkArmed = false;
+    bulkMode = false;
+    renderNotes();
+  });
+
+  // Tabs
+  var modeBtns = document.querySelectorAll('.mode-btn');
+  var viewVent = document.getElementById('view-vent');
+  var viewChat = document.getElementById('view-chat');
+  var viewReflect = document.getElementById('view-reflect');
+  var viewComfort = document.getElementById('view-comfort');
+  var viewBreath = document.getElementById('view-breath');
+  var viewAction = document.getElementById('view-action');
+  var viewNotes = document.getElementById('view-notes');
+
+  modeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var m = btn.getAttribute('data-mode');
+      modeBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      viewVent.classList.toggle('hidden', m !== 'vent');
+      viewChat.classList.toggle('hidden', m !== 'vent');
+      viewReflect.classList.toggle('hidden', m !== 'vent');
+      viewComfort.classList.toggle('hidden', m !== 'breath');
+      viewBreath.classList.toggle('hidden', m !== 'breath');
+      viewAction.classList.toggle('hidden', m !== 'breath');
+      viewNotes.classList.toggle('hidden', m !== 'notes');
+      if (m === 'notes') renderNotes();
+    });
+  });
+
+  // In-memory only Forest Keeper chat: vanishes completely on app reopen (never written to localStorage)
+  var KEEPER_REPLIES = [
+    '“{q}” — 잘 들었어요. 대답하지 않아도 괜찮으니, 더 남기고 싶은 말이 있으면 그대로 놓아두세요.',
+    '그런 마음을 혼자 오래 품고 계셨군요. 숲은 아무것도 재촉하지 않아요. 천천히 이어서 말씀하셔도 돼요.',
+    '응, 여기선 옳고 그름도 따지지 않아요. 그냥 그 말 그대로 숲에 맡겨 두세요.',
+    '“{q}”라는 말이 오래 마음에 남았겠네요. 저는 묵묵히 듣고 있을게요.',
+    '애써 괜찮아지려 하지 않아도 돼요. 이 대나무숲은 잠시 쉬다 가는 곳이에요.',
+    '말로 꺼내 둔 것만으로도 숲바람이 조금은 스쳐 지나갔을 거예요. 더 털어놓을 이야기가 있나요?'
+  ];
+  var sessionChat = [];
+  var lastKeeperIdx = -1;
+
+  function shortQuote(txt) {
+    var clean = String(txt || '').trim();
+    if (clean.length > 16) return clean.slice(0, 16) + '…';
+    return clean;
+  }
+
+  function pickKeeperReply(txt) {
+    var idx = Math.floor(Math.random() * KEEPER_REPLIES.length);
+    if (KEEPER_REPLIES.length > 1) {
+      while (idx === lastKeeperIdx) idx = Math.floor(Math.random() * KEEPER_REPLIES.length);
+    }
+    lastKeeperIdx = idx;
+    return KEEPER_REPLIES[idx].replace('{q}', shortQuote(txt));
+  }
+
+  // Fresh anonymous 5-char lowercase+digit keeper handle on every app visit
+  var keeperLabel = (function () {
+    var chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    var code = '';
+    for (var i = 0; i < 5; i++) code += chars[Math.floor(Math.random() * chars.length)];
+    return '숲지기' + code;
+  })();
+
+  function renderChat(showTyping) {
+    var log = document.getElementById('chatLog');
+    log.innerHTML = '';
+
+    if (sessionChat.length === 0 && !showTyping) {
+      var welcome = document.createElement('div');
+      welcome.className = 'msg-row keeper';
+      welcome.innerHTML = '<div class="msg-sender">' + keeperLabel + '</div><div class="bubble">어서 오세요, 대나무숲 숲지기입니다.\n하고 싶은 말 마음껏 해도 돼요.</div>';
+      log.appendChild(welcome);
+      return;
+    }
+
+    sessionChat.forEach(function (m) {
+      var row = document.createElement('div');
+      row.className = 'msg-row ' + (m.who === 'me' ? 'me' : 'keeper');
+      row.innerHTML =
+        (m.who === 'me' ? '' : '<div class="msg-sender">' + keeperLabel + '</div>') +
+        '<div class="bubble">' + escapeHtml(m.text || '') + '</div>';
+      log.appendChild(row);
+    });
+
+    if (showTyping) {
+      var typing = document.createElement('div');
+      typing.className = 'msg-row keeper';
+      typing.innerHTML = '<div class="msg-sender">' + keeperLabel + '</div><div class="bubble"><span class="typing-dots"><span></span><span></span><span></span></span></div>';
+      log.appendChild(typing);
+    }
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function sendChatMessage(txt) {
+    if (!txt) return;
+    var isSolo = document.getElementById('soloCheck').checked;
+    sessionChat.push({ who: 'me', text: txt });
+    if (isSolo) {
+      renderChat(false);
+      return;
+    }
+    renderChat(true);
+    var reply = pickKeeperReply(txt);
+    setTimeout(function () {
+      sessionChat.push({ who: 'keeper', text: reply });
+      renderChat(false);
+    }, 520);
+  }
+
+  function resetChatFlow() {
+    sessionChat = [];
+    lastKeeperIdx = -1;
+    renderChat(false);
+  }
+
+  document.getElementById('chatForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var inp = document.getElementById('chatInput');
+    var txt = inp.value.trim();
+    if (!txt) return;
+    inp.value = '';
+    sendChatMessage(txt);
+  });
+
+  document.getElementById('chatClearBtn').addEventListener('click', resetChatFlow);
+
+  // Daily random comfort quotes (60 unique leaves with shuffle-bag so repeats stay rare)
+  var COMFORTS = [
+    '오늘 완벽하지 않아도, 여기까지 온 것만으로 이미 충분해요.',
+    '모든 문제를 오늘 안에 풀지 않아도 내일은 문제없이 와요.',
+    '쉬는 것도 계획의 일부예요. 게으름이 아니라 충전 중일 뿐이에요.',
+    '남의 속도와 내 속도가 다른 건 당연해요. 각자 다른 길을 걷고 있으니까요.',
+    '조금 예민한 날엔, 내가 그만큼 많은 걸 감당하고 있다는 신호로 받아들여요.',
+    '괜찮은 척하지 않아도 돼요. 안 괜찮은 날도 지나가는 날씨 중 하나예요.',
+    '작은 실수 하나가 그동안 해 온 것들을 지우진 못해요.',
+    '오늘 가장 먼저 챙겨야 할 사람은 결국 나 자신이에요.',
+    '마음이 시끄러울 땐 답을 찾으려 애쓰기보다, 물 한 잔 마시고 숨부터 고르세요.',
+    '포기한 게 아니라 잠시 내려놓은 거예요. 다시 들고 싶을 때 들면 돼요.',
+    '지금 드는 감정이 이상한 게 아니에요. 누구나 그런 날엔 그렇게 느껴요.',
+    '좋아하는 사람들에게 주던 다정함을 오늘만큼은 나에게도 조금 남겨 줘요.',
+    '내일 걱정까지 오늘 미리 당겨 쓰지 말아요. 오늘 몫만 해도 충분해요.',
+    '아무것도 하기 싫은 날엔, 진짜 아무것도 안 하는 게 정답일 수도 있어요.',
+    '버티기만 한 하루도 분명히 잘 살아낸 하루예요.',
+    '상처 준 말은 오래 남지만, 그 말이 진짜 내 가치는 아니에요.',
+    '느리게 가도 멈춘 건 아니에요. 숨 고르면서 가는 사람이 결국 멀리 가요.',
+    '오늘 밤엔 잘 자는 것 하나만 성공해도 괜찮은 하루예요.',
+    '갑자기 모든 게 벅찰 땐, 오늘 끝내야 할 일을 딱 하나만 남겨 두고 나머지는 내일로 미뤄도 돼요.',
+    '누군가의 기대를 다 채우려다 나를 비워 두지 않았으면 좋겠어요.',
+    '잘 지내냐는 말에 대답이 안 나오는 날에도, 그냥 그럴 수 있는 날이에요.',
+    '어제의 실수를 오늘의 나에게 계속 벌주듯 되감지 말아요.',
+    '생각이 꼬리를 물 땐, 자리에서 일어나 창밖을 10초만 바라봐 주세요.',
+    '괜히 눈물이 날 것 같을 땐, 참는 데 힘쓰지 말고 조금 흘려보내도 돼요.',
+    '오늘의 기분이 내 인생 전체의 평점은 아니에요.',
+    '거절할 줄 아는 것도 나를 아끼는 가장 건강한 방법이에요.',
+    '조금 늦게 도착해도 괜찮아요. 중요한 건 내 발로 걸어가고 있다는 거예요.',
+    '나만 제자리인 것 같을 때, 사실은 보이지 않는 뿌리가 단단해지는 중일지도 몰라요.',
+    '말을 아끼고 싶은 날엔 침묵도 충분히 좋은 대답이에요.',
+    '다른 사람의 기분까지 내가 다 책임지지 않아도 돼요.',
+    '오늘은 평소보다 70%만 해도 100점짜리 하루로 쳐 주기로 해요.',
+    '배고프거나 졸려서 마음이 더 크게 흔들리는 걸 수도 있어요. 먼저 먹고, 먼저 자요.',
+    '나를 지치게 만드는 생각엔 “잠깐만, 나중에 보자” 하고 문을 닫아 줘도 돼요.',
+    '불안할수록 크게 숨 쉬는 연습, 지금 이 순간의 나에게 가장 빠른 선물이에요.',
+    '잘 해내지 못한 일보다, 그래도 끝까지 놓지 않고 온 나를 먼저 봐 줘요.',
+    '마음에도 환기가 필요해요. 가끔은 이렇게 툭 털어놓기만 해도 한결 맑아져요.',
+    '한 번에 다 바뀌지 않아도 돼요. 어제보다 한 뼘만 편해지면 충분해요.',
+    '좋은 사람이 되려다 나한테만 너무 엄격해지지 않기로 해요.',
+    '그때 그 선택이 최선이었어요. 지금 알고 있는 걸 그때의 나는 몰랐을 뿐이에요.',
+    '비교하는 마음이 올라올 땐, 핸드폰을 잠시 내려놓고 내 방의 조용한 공기를 느껴 봐요.',
+    '대나무도 바람을 이기려고 버티지 않고, 휘어졌다가 다시 일어선대요.',
+    '오늘은 해결책보다 그냥 “그랬구나, 힘들었겠다” 한마디가 더 필요한 날이에요.',
+    '잠시 흔들린 건 쓰러진 게 아니에요. 중심을 다시 잡는 중이에요.',
+    '내가 나를 제일 먼저 이해해 주면, 세상이 조금은 덜 매섭게 느껴져요.',
+    '어디서든 착한 사람으로만 남으려 애쓰지 않아도 괜찮아요.',
+    '기대만큼 안 풀려도, 그래도 오늘의 나는 꽤 성실하게 살았어요.',
+    '가슴이 답답할 땐 어깨를 한 번 으쓱 올렸다가 툭 떨어뜨려 보세요. 힘이 좀 빠질 거예요.',
+    '지금 마음이 무거운 건, 그만큼 진심을 담아 살아왔다는 흔적이에요.',
+    '오늘 하루를 잘 마무리하는 가장 좋은 방법은, 나에게 잔소리를 멈추는 거예요.',
+    '작은 기쁨은 크게 챙기고, 지나간 아쉬움은 짧게 인사하고 보내 줘요.',
+    '누구에게도 증명하지 않아도 되는 시간이 하루에 10분쯤은 꼭 있어야 해요.',
+    '이유 없이 가라앉는 날엔 억지로 이유를 캐내지 말고, 따뜻한 것부터 챙겨 봐요.',
+    '지금 당장 방향이 안 보여도 괜찮아요. 안개는 늘 조금씩 걷히기 마련이에요.',
+    '말로 다 설명할 수 없는 마음도 그대로 존중받을 자격이 있어요.',
+    '서운함을 느꼈다는 건, 내가 그 관계를 소중히 여겼다는 뜻이에요.',
+    '하루가 엉망으로 느껴질 때조차, 그래도 그 하루의 끝까지 살아온 내가 있어요.',
+    '가끔은 “에라 모르겠다, 일단 자고 내일 생각하자”가 제일 현명한 선택이에요.',
+    '지금 필요한 건 더 큰 노력이 아니라, 조금 더 부드러운 눈빛일지 몰라요.',
+    '숲은 아무것도 재촉하지 않아요. 여기서만큼은 숨도, 생각도 천천히 가도 돼요.',
+    '오늘 나에게 한마디만 건넨다면, “그래도 여기까지 잘 왔다”면 충분해요.'
+  ];
+  var comfortBag = [];
+  var comfortIdx = -1;
+  var charBtn = document.getElementById('charBtn');
+  var charHintBtn = document.getElementById('charHintBtn');
+  var leafLayer = document.getElementById('leafLayer');
+  var overlay = document.getElementById('comfortOverlay');
+  var overlayQuote = document.getElementById('overlayQuote');
+
+  function refillBag() {
+    comfortBag = [];
+    for (var i = 0; i < COMFORTS.length; i++) comfortBag.push(i);
+    for (var j = comfortBag.length - 1; j > 0; j--) {
+      var r = Math.floor(Math.random() * (j + 1));
+      var tmp = comfortBag[j];
+      comfortBag[j] = comfortBag[r];
+      comfortBag[r] = tmp;
+    }
+    if (comfortBag.length > 1 && comfortBag[0] === comfortIdx) {
+      var swap = comfortBag[0];
+      comfortBag[0] = comfortBag[1];
+      comfortBag[1] = swap;
+    }
+  }
+
+  function nextComfort() {
+    if (comfortBag.length === 0) refillBag();
+    comfortIdx = comfortBag.shift();
+    return COMFORTS[comfortIdx];
+  }
+
+  function spawnBambooLeaves() {
+    leafLayer.innerHTML = '';
+    var count = 16;
+    for (var i = 0; i < count; i++) {
+      var leaf = document.createElement('div');
+      leaf.className = 'falling-leaf';
+      var left = Math.random() * 96;
+      var w = 18 + Math.random() * 14;
+      var h = w * 0.48;
+      var dur = 3.2 + Math.random() * 2.0;
+      var delay = Math.random() * 0.9;
+      var sway = (Math.random() > 0.5 ? 1 : -1) * (24 + Math.random() * 54);
+      var r0 = Math.round(Math.random() * 360);
+      leaf.style.left = left + '%';
+      leaf.style.width = w + 'px';
+      leaf.style.height = h + 'px';
+      leaf.style.setProperty('--dur', dur.toFixed(2) + 's');
+      leaf.style.setProperty('--delay', delay.toFixed(2) + 's');
+      leaf.style.setProperty('--sway', sway.toFixed(0) + 'px');
+      leaf.style.setProperty('--r0', r0 + 'deg');
+      leafLayer.appendChild(leaf);
+    }
+  }
+
+  // Real-time 2D leaf collision & slide physics inside comfortOverlay
+  // Leaves glide over the giant leaf card's lower-right curve, catch & slip off the two buttons' top arcs,
+  // and pile gently along the bottom edge mixing pale-sage and rich-green leaves.
+  var physicsCanvas = document.getElementById('leafPhysicsCanvas');
+  var pCtx = physicsCanvas ? physicsCanvas.getContext('2d') : null;
+  var pLeaves = [];
+  var pSettled = [];
+  var pRaf = null;
+  var pRunning = false;
+  var pLastSpawn = 0;
+
+  function resizePhysicsCanvas() {
+    if (!physicsCanvas) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    physicsCanvas.width = Math.round(window.innerWidth * dpr);
+    physicsCanvas.height = Math.round(window.innerHeight * dpr);
+    physicsCanvas.style.width = window.innerWidth + 'px';
+    physicsCanvas.style.height = window.innerHeight + 'px';
+    if (pCtx) pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resizePhysicsCanvas);
+
+  var DARK_LEAF_PALETTE = ['#3D6951', '#4E7F65', '#619478'];
+  var PALE_LEAF_PALETTE = ['#C8DFCE', '#DCECE1', '#B7D3C0'];
+
+  function makePhysicsLeaf(burst) {
+    return {
+      x: Math.random() * window.innerWidth,
+      y: burst ? (-12 - Math.random() * 140) : -18,
+      vx: (Math.random() - 0.5) * 16,
+      vy: 56 + Math.random() * 44,
+      w: 18 + Math.random() * 10,
+      h: 8 + Math.random() * 4.5,
+      angle: Math.random() * Math.PI * 2,
+      va: (Math.random() - 0.5) * 1.8,
+      phase: Math.random() * Math.PI * 2,
+      color: DARK_LEAF_PALETTE[Math.floor(Math.random() * DARK_LEAF_PALETTE.length)],
+      alpha: 0.92,
+      pauseTimer: 0,
+      resuming: false,
+      hitCard: false,
+      hitBtn: false
+    };
+  }
+
+  function makeSettledFloorLeaf() {
+    var W = window.innerWidth;
+    var H = window.innerHeight;
+    var leaf = makePhysicsLeaf(false);
+    leaf.x = 18 + Math.random() * (W - 36);
+    leaf.y = H - 10 - Math.random() * 14;
+    leaf.angle = (Math.random() - 0.5) * 0.52;
+    var usePale = Math.random() < 0.55;
+    leaf.color = usePale
+      ? PALE_LEAF_PALETTE[Math.floor(Math.random() * PALE_LEAF_PALETTE.length)]
+      : DARK_LEAF_PALETTE[Math.floor(Math.random() * DARK_LEAF_PALETTE.length)];
+    leaf.alpha = usePale ? 0.85 : 0.90;
+    return leaf;
+  }
+
+  function drawBambooLeafShape(ctx, leaf) {
+    ctx.save();
+    ctx.translate(leaf.x, leaf.y);
+    ctx.rotate(leaf.angle);
+    ctx.globalAlpha = leaf.alpha;
+    ctx.fillStyle = leaf.color;
+    ctx.beginPath();
+    ctx.moveTo(-leaf.w * 0.55, 0);
+    ctx.quadraticCurveTo(0, -leaf.h * 0.78, leaf.w * 0.58, 0);
+    ctx.quadraticCurveTo(0, leaf.h * 0.78, -leaf.w * 0.55, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function getOverlayObstacles() {
+    var obs = [];
+    var cardEl = document.querySelector('.giant-leaf-card');
+    if (cardEl) {
+      var cr = cardEl.getBoundingClientRect();
+      if (cr.width > 0) obs.push({ kind: 'leafCard', r: cr });
+    }
+    var b1 = document.getElementById('overlayCloseBtn');
+    var b2 = document.getElementById('overlayNextBtn');
+    [b1, b2].forEach(function (el) {
+      if (el) {
+        var br = el.getBoundingClientRect();
+        if (br.width > 0) obs.push({ kind: 'btn', r: br });
+      }
+    });
+    return obs;
+  }
+
+  function collideLeafWithCard(leaf, r) {
+    if (leaf.hitCard) return false;
+    if (leaf.x < r.left + 8 || leaf.x > r.right - 2) return false;
+    var t = (leaf.x - r.left) / r.width;
+    var curveY;
+    if (t < 0.72) {
+      curveY = r.bottom - 4 - Math.pow(t / 0.72, 2.2) * 18;
+    } else {
+      var u = (t - 0.72) / 0.28;
+      curveY = (r.bottom - 22) - Math.pow(u, 1.35) * (r.height * 0.56);
+    }
+    if (leaf.y >= curveY - 6 && leaf.y <= curveY + 14 && leaf.vy > 0) {
+      leaf.y = curveY - 5;
+      leaf.vy = 0;
+      leaf.vx = 0;
+      leaf.va = 0;
+      leaf.pauseTimer = 0.12 + Math.random() * 0.08;
+      leaf.resuming = true;
+      leaf.hitCard = true;
+      return true;
+    }
+    return false;
+  }
+
+  function collideLeafWithButton(leaf, r) {
+    if (leaf.hitBtn) return false;
+    if (leaf.x < r.left + 4 || leaf.x > r.right - 4) return false;
+    var midX = r.left + r.width * 0.5;
+    var norm = Math.abs(leaf.x - midX) / (r.width * 0.5);
+    var topY = r.top + 2 + norm * norm * 8;
+    if (leaf.y >= topY - 4 && leaf.y <= topY + 12 && leaf.vy > 0) {
+      leaf.y = topY - 4;
+      leaf.vy = 0;
+      leaf.vx = 0;
+      leaf.va = 0;
+      leaf.pauseTimer = 0.10 + Math.random() * 0.07;
+      leaf.resuming = true;
+      leaf.hitBtn = true;
+      return true;
+    }
+    return false;
+  }
+
+  function stepPhysics(now) {
+    if (!pRunning || !pCtx) return;
+    var dt = 0.016;
+    var W = window.innerWidth;
+    var H = window.innerHeight;
+    pCtx.clearRect(0, 0, W, H);
+
+    if (now - pLastSpawn > 515 && pLeaves.length < 25) {
+      pLeaves.push(makePhysicsLeaf(false));
+      pLastSpawn = now;
+    }
+
+    var obstacles = getOverlayObstacles();
+
+    for (var s = 0; s < pSettled.length; s++) {
+      drawBambooLeafShape(pCtx, pSettled[s]);
+    }
+
+    for (var i = pLeaves.length - 1; i >= 0; i--) {
+      var lf = pLeaves[i];
+
+      if (lf.pauseTimer > 0) {
+        lf.pauseTimer -= dt;
+        drawBambooLeafShape(pCtx, lf);
+        continue;
+      }
+      if (lf.resuming) {
+        lf.resuming = false;
+        lf.vy = 42;
+        lf.va = (Math.random() - 0.5) * 1.4;
+      }
+
+      lf.phase += dt * 2.1;
+      var sway = Math.sin(lf.phase) * 14;
+
+      lf.vy = Math.min(lf.vy + 48 * dt, 108);
+      lf.x += (lf.vx + sway) * dt;
+      lf.y += lf.vy * dt;
+      lf.angle += lf.va * dt;
+      lf.vx *= 0.985;
+
+      for (var o = 0; o < obstacles.length; o++) {
+        if (obstacles[o].kind === 'leafCard') {
+          if (collideLeafWithCard(lf, obstacles[o].r)) break;
+        } else if (collideLeafWithButton(lf, obstacles[o].r)) {
+          break;
+        }
+      }
+
+      // Settle along the very bottom edge (mix pale background leaves and rich green leaves)
+      var pileBase = H - 8;
+      if (lf.y >= pileBase - Math.random() * 12) {
+        lf.y = pileBase - Math.min(20, Math.floor(pSettled.length / 6) * 4) - Math.random() * 5;
+        lf.angle = (Math.random() - 0.5) * 0.52;
+        if (Math.random() < 0.55) {
+          lf.color = PALE_LEAF_PALETTE[Math.floor(Math.random() * PALE_LEAF_PALETTE.length)];
+          lf.alpha = 0.85;
+        } else {
+          lf.alpha = 0.90;
+        }
+        pSettled.push(lf);
+        pLeaves.splice(i, 1);
+        if (pSettled.length > 56) pSettled.shift();
+        continue;
+      }
+
+      drawBambooLeafShape(pCtx, lf);
+    }
+
+    pRaf = requestAnimationFrame(stepPhysics);
+  }
+
+  function startLeafPhysics(burstCount) {
+    if (!pCtx) return;
+    resizePhysicsCanvas();
+    if (pSettled.length === 0) {
+      for (var k = 0; k < 10; k++) pSettled.push(makeSettledFloorLeaf());
+    }
+    for (var b = 0; b < (burstCount || 10); b++) {
+      pLeaves.push(makePhysicsLeaf(true));
+    }
+    if (!pRunning) {
+      pRunning = true;
+      pLastSpawn = performance.now();
+      pRaf = requestAnimationFrame(stepPhysics);
+    }
+  }
+
+  function stopLeafPhysics() {
+    pRunning = false;
+    if (pRaf) {
+      cancelAnimationFrame(pRaf);
+      pRaf = null;
+    }
+  }
+
+  var giantLeafEl = document.querySelector('.giant-leaf-card');
+  function triggerLeafSwirl() {
+    if (!giantLeafEl) return;
+    giantLeafEl.classList.remove('swirl');
+    void giantLeafEl.offsetWidth;
+    giantLeafEl.classList.add('swirl');
+  }
+
+  function openComfortLeaf() {
+    charBtn.classList.remove('hop');
+    void charBtn.offsetWidth;
+    charBtn.classList.add('hop');
+    overlayQuote.textContent = nextComfort();
+    setTimeout(function () {
+      overlay.classList.add('open');
+      triggerLeafSwirl();
+      startLeafPhysics(9);
+    }, 180);
+  }
+
+  charBtn.addEventListener('click', openComfortLeaf);
+  charHintBtn.addEventListener('click', openComfortLeaf);
+
+  document.getElementById('overlayNextBtn').addEventListener('click', function () {
+    overlayQuote.textContent = nextComfort();
+    triggerLeafSwirl();
+    startLeafPhysics(7);
+  });
+
+  document.getElementById('overlayCloseBtn').addEventListener('click', function () {
+    overlay.classList.remove('open');
+    stopLeafPhysics();
+  });
+
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) {
+      overlay.classList.remove('open');
+      stopLeafPhysics();
+    }
+  });
+
+  renderChat(false);
+
+  // 4-7-8 breathing loop
+  var breathTimer = null;
+  var breathRunning = false;
+  var ring = document.getElementById('breathRing');
+  var phaseEl = document.getElementById('breathPhase');
+  var secEl = document.getElementById('breathSec');
+  var breathBtn = document.getElementById('breathBtn');
+
+  var PHASES = [
+    { name: '들이마시기', cls: 'inhale', dur: 4 },
+    { name: '잠시 멈춤', cls: 'hold', dur: 7 },
+    { name: '천천히 내쉬기', cls: 'exhale', dur: 8 }
+  ];
+
+  function stopBreath() {
+    breathRunning = false;
+    if (breathTimer) clearTimeout(breathTimer);
+    breathTimer = null;
+    ring.className = 'ring';
+    phaseEl.textContent = '준비';
+    secEl.textContent = '4-7-8';
+    breathBtn.textContent = '호흡 시작';
+  }
+
+  function runPhase(idx, left) {
+    if (!breathRunning) return;
+    var p = PHASES[idx];
+    if (left === p.dur) {
+      ring.className = 'ring ' + p.cls;
+      phaseEl.textContent = p.name;
+    }
+    secEl.textContent = left;
+    breathTimer = setTimeout(function () {
+      if (left > 1) {
+        runPhase(idx, left - 1);
+      } else {
+        var next = (idx + 1) % PHASES.length;
+        runPhase(next, PHASES[next].dur);
+      }
+    }, 1000);
+  }
+
+  breathBtn.addEventListener('click', function () {
+    if (breathRunning) {
+      stopBreath();
+    } else {
+      breathRunning = true;
+      breathBtn.textContent = '멈추기';
+      runPhase(0, PHASES[0].dur);
+    }
+  });
+
+  // Ambient Bamboo Forest Soundscape (Web Audio API — smooth breeze, gentle drizzle, silky leaves; no synthetic bloops)
+  var AudioCtx = window.AudioContext || window.webkitAudioContext;
+  var audioCtx = null;
+  var masterNode = null;
+  var chNodes = {};
+  var soundPrefs = {
+    wind: { on: false, vol: 40 },
+    rain: { on: false, vol: 35 },
+    leaf: { on: false, vol: 30 }
+  };
+  try {
+    var savedSound = STORE.get('sound_prefs_v3');
+    if (savedSound) {
+      var parsed = JSON.parse(savedSound);
+      ['wind', 'rain', 'leaf'].forEach(function (k) {
+        if (parsed && parsed[k]) {
+          soundPrefs[k].on = !!parsed[k].on;
+          soundPrefs[k].vol = Math.max(0, Math.min(100, Number(parsed[k].vol) || 0));
+          if (soundPrefs[k].vol === 0) soundPrefs[k].on = false;
+        }
+      });
+    }
+  } catch (e) {}
+
+  function saveSoundPrefs() {
+    STORE.set('sound_prefs_v3', JSON.stringify(soundPrefs));
+  }
+
+  function makeNoiseBuffer(ctx, kind) {
+    var size = ctx.sampleRate * 5;
+    var buf = ctx.createBuffer(1, size, ctx.sampleRate);
+    var out = buf.getChannelData(0);
+    if (kind === 'brown') {
+      var last = 0;
+      for (var i = 0; i < size; i++) {
+        var w = Math.random() * 2 - 1;
+        out[i] = (last + 0.014 * w) / 1.014;
+        last = out[i];
+        out[i] *= 2.4;
+      }
+    } else {
+      var b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (var j = 0; j < size; j++) {
+        var white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        out[j] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
+        b6 = white * 0.115926;
+      }
+    }
+    return buf;
+  }
+
+  function initAudioEngine() {
+    if (!AudioCtx) return false;
+    if (!audioCtx) {
+      audioCtx = new AudioCtx();
+      masterNode = audioCtx.createGain();
+      masterNode.gain.value = 0.9;
+      masterNode.connect(audioCtx.destination);
+
+      // Gentle breeze (dual lowpass brown noise + slow breathing LFO)
+      var windSrc = audioCtx.createBufferSource();
+      windSrc.buffer = makeNoiseBuffer(audioCtx, 'brown');
+      windSrc.loop = true;
+      var windLp1 = audioCtx.createBiquadFilter();
+      windLp1.type = 'lowpass';
+      windLp1.frequency.value = 220;
+      windLp1.Q.value = 0.4;
+      var windLp2 = audioCtx.createBiquadFilter();
+      windLp2.type = 'lowpass';
+      windLp2.frequency.value = 320;
+      var windLfo = audioCtx.createOscillator();
+      windLfo.frequency.value = 0.08;
+      var windLfoGain = audioCtx.createGain();
+      windLfoGain.gain.value = 55;
+      windLfo.connect(windLfoGain);
+      windLfoGain.connect(windLp1.frequency);
+      var windGain = audioCtx.createGain();
+      windGain.gain.value = 0;
+      windSrc.connect(windLp1);
+      windLp1.connect(windLp2);
+      windLp2.connect(windGain);
+      windGain.connect(masterNode);
+      windSrc.start();
+      windLfo.start();
+      chNodes.wind = windGain;
+
+      // Soft natural drizzle (smooth pink noise, zero synthetic bloops)
+      var rainSrc = audioCtx.createBufferSource();
+      rainSrc.buffer = makeNoiseBuffer(audioCtx, 'pink');
+      rainSrc.loop = true;
+      var rainHp = audioCtx.createBiquadFilter();
+      rainHp.type = 'highpass';
+      rainHp.frequency.value = 280;
+      rainHp.Q.value = 0.4;
+      var rainLp = audioCtx.createBiquadFilter();
+      rainLp.type = 'lowpass';
+      rainLp.frequency.value = 1150;
+      rainLp.Q.value = 0.5;
+      var rainGain = audioCtx.createGain();
+      rainGain.gain.value = 0;
+      rainSrc.connect(rainHp);
+      rainHp.connect(rainLp);
+      rainLp.connect(rainGain);
+      rainGain.connect(masterNode);
+      rainSrc.start();
+      chNodes.rain = rainGain;
+
+      // Bamboo leaves rustling (soft pink noise bandpass + gentle sway)
+      var leafSrc = audioCtx.createBufferSource();
+      leafSrc.buffer = makeNoiseBuffer(audioCtx, 'pink');
+      leafSrc.loop = true;
+      var leafBp = audioCtx.createBiquadFilter();
+      leafBp.type = 'bandpass';
+      leafBp.frequency.value = 1600;
+      leafBp.Q.value = 1.1;
+      var leafMod = audioCtx.createGain();
+      leafMod.gain.value = 0.5;
+      var leafLfo = audioCtx.createOscillator();
+      leafLfo.frequency.value = 0.16;
+      var leafLfoGain = audioCtx.createGain();
+      leafLfoGain.gain.value = 0.28;
+      leafLfo.connect(leafLfoGain);
+      leafLfoGain.connect(leafMod.gain);
+      var leafGain = audioCtx.createGain();
+      leafGain.gain.value = 0;
+      leafSrc.connect(leafBp);
+      leafBp.connect(leafMod);
+      leafMod.connect(leafGain);
+      leafGain.connect(masterNode);
+      leafSrc.start();
+      leafLfo.start();
+      chNodes.leaf = leafGain;
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(function () {});
+    }
+    return true;
+  }
+
+  function applyAudioVolumes() {
+    if (!audioCtx) return;
+    // Balanced calm ceiling (slightly louder than whisper-quiet v2/v3, still soothing)
+    var scales = { wind: 0.22, rain: 0.16, leaf: 0.072 };
+    ['wind', 'rain', 'leaf'].forEach(function (k) {
+      var target = soundPrefs[k].on ? (soundPrefs[k].vol / 100) * scales[k] : 0;
+      try {
+        chNodes[k].gain.setTargetAtTime(target, audioCtx.currentTime, 0.22);
+      } catch (e) {}
+    });
+  }
+
+  function renderSoundUI() {
+    var anyOn = soundPrefs.wind.on || soundPrefs.rain.on || soundPrefs.leaf.on;
+    var menuBtn = document.getElementById('soundMenuBtn');
+    menuBtn.classList.toggle('on', anyOn);
+    document.getElementById('soundPillText').textContent = anyOn ? '숲 소리 재생 중' : '숲 소리 켜기';
+    ['wind', 'rain', 'leaf'].forEach(function (k) {
+      var tBtn = document.querySelector('[data-ch="' + k + '"]');
+      var slider = document.querySelector('[data-vol="' + k + '"]');
+      var valEl = document.querySelector('[data-val="' + k + '"]');
+      tBtn.classList.toggle('on', soundPrefs[k].on);
+      slider.value = soundPrefs[k].vol;
+      valEl.textContent = soundPrefs[k].vol + '%';
+    });
+  }
+
+  var soundMenuBtn = document.getElementById('soundMenuBtn');
+  var soundPanel = document.getElementById('soundPanel');
+  soundMenuBtn.addEventListener('click', function () {
+    var isHidden = soundPanel.classList.contains('hidden');
+    soundPanel.classList.toggle('hidden', !isHidden);
+    soundMenuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    if (isHidden && !soundPrefs.wind.on && !soundPrefs.rain.on && !soundPrefs.leaf.on) {
+      soundPrefs.wind.on = true;
+      soundPrefs.rain.on = true;
+      soundPrefs.leaf.on = true;
+      saveSoundPrefs();
+      renderSoundUI();
+    }
+    if (initAudioEngine()) applyAudioVolumes();
+  });
+
+  ['wind', 'rain', 'leaf'].forEach(function (k) {
+    document.querySelector('[data-ch="' + k + '"]').addEventListener('click', function () {
+      soundPrefs[k].on = !soundPrefs[k].on;
+      saveSoundPrefs();
+      renderSoundUI();
+      if (initAudioEngine()) applyAudioVolumes();
+    });
+    document.querySelector('[data-vol="' + k + '"]').addEventListener('input', function (e) {
+      soundPrefs[k].vol = Number(e.target.value);
+      if (soundPrefs[k].vol === 0) {
+        soundPrefs[k].on = false;
+      } else if (!soundPrefs[k].on) {
+        soundPrefs[k].on = true;
+      }
+      saveSoundPrefs();
+      renderSoundUI();
+      if (initAudioEngine()) applyAudioVolumes();
+    });
+  });
+
+  // 1-minute gentle micro-actions (4 categories, shuffle-bag so repeats stay rare)
+  var MICRO_ACTIONS = [
+    { cat: '몸 풀기', text: '어깨를 귀까지 으쓱 올렸다가 3초 뒤 툭 떨어뜨리기' },
+    { cat: '몸 풀기', text: '두 주먹을 꼭 쥐었다가 손가락 끝까지 쫙 펴기 5번' },
+    { cat: '몸 풀기', text: '어금니를 살짝 떼고 턱과 미간에 힘 빼기' },
+    { cat: '몸 풀기', text: '고개를 오른쪽·왼쪽으로 천천히 5초씩 기울이기' },
+    { cat: '몸 풀기', text: '눈을 10초만 감았다 뜨고, 가장 먼 곳 바라보기' },
+    { cat: '몸 풀기', text: '발목을 양쪽으로 5바퀴씩 천천히 돌려 주기' },
+    { cat: '몸 풀기', text: '기지개를 길게 켜면서 후— 하고 한숨 내쉬기' },
+    { cat: '감각 전환', text: '미지근하거나 따뜻한 물 천천히 세 모금 마시기' },
+    { cat: '감각 전환', text: '손등에 핸드크림을 바르며 은은한 향 천천히 맡기' },
+    { cat: '감각 전환', text: '창문을 1분만 열고 지금 바깥 공기 한 모금 마시기' },
+    { cat: '감각 전환', text: '시원한 물에 손목을 10초만 살짝 식혀 보기' },
+    { cat: '감각 전환', text: '양 손바닥을 5초간 비빈 뒤 따뜻한 손으로 눈 감싸기' },
+    { cat: '감각 전환', text: '좋아하는 향이나 차 한 잔을 옆에 가까이 두기' },
+    { cat: '가벼운 환기', text: '지금 기분에 맞는 노래 딱 한 곡만 끝까지 듣기' },
+    { cat: '가벼운 환기', text: '눈앞에 놓인 물건 딱 1개만 제자리에 정리하기' },
+    { cat: '가벼운 환기', text: '화면을 내려놓고 1분 동안 창밖이나 천장 멍하니 보기' },
+    { cat: '가벼운 환기', text: '오늘 별일 없었던 작은 순간 하나만 떠올려 보기' },
+    { cat: '가벼운 환기', text: '자리에서 잠깐 일어나 방 안을 한 바퀴만 천천히 걷기' },
+    { cat: '마음 다독이기', text: '가슴에 손을 얹고 속으로 “오늘 여기까지 잘했다” 말하기' },
+    { cat: '마음 다독이기', text: '두 팔로 내 어깨를 5초만 꼭 감싸 안아 주기' },
+    { cat: '마음 다독이기', text: '오늘 내 걱정의 크기를 1~10점 중 숫자로만 매겨 보기' },
+    { cat: '마음 다독이기', text: '“이건 오늘 안에 다 안 풀어도 괜찮아” 한 번 읊어 보기' },
+    { cat: '마음 다독이기', text: '입꼬리만 살짝 올려 3초 동안 가볍게 미소 지어 보기' },
+    { cat: '마음 다독이기', text: '지금 당장 나에게 고마운 것 1가지만 조용히 찾아보기' }
+  ];
+  var actionBag = [];
+  var lastActionIdx = -1;
+  var slipOverlay = document.getElementById('slipOverlay');
+  var actionTextEl = document.getElementById('actionText');
+  var actionBtnEl = document.getElementById('actionBtn');
+
+  function nextAction() {
+    if (actionBag.length === 0) {
+      for (var i = 0; i < MICRO_ACTIONS.length; i++) actionBag.push(i);
+      for (var j = actionBag.length - 1; j > 0; j--) {
+        var r = Math.floor(Math.random() * (j + 1));
+        var tmp = actionBag[j]; actionBag[j] = actionBag[r]; actionBag[r] = tmp;
+      }
+      if (actionBag.length > 1 && actionBag[0] === lastActionIdx) {
+        var sw = actionBag[0]; actionBag[0] = actionBag[1]; actionBag[1] = sw;
+      }
+    }
+    lastActionIdx = actionBag.shift();
+    return MICRO_ACTIONS[lastActionIdx];
+  }
+
+  function openSlipOverlay() {
+    var item = nextAction();
+    actionBtnEl.classList.remove('shake');
+    void actionBtnEl.offsetWidth;
+    actionBtnEl.classList.add('shake');
+    actionTextEl.textContent = item.text;
+    setTimeout(function () {
+      slipOverlay.classList.add('open');
+    }, 180);
+  }
+
+  actionBtnEl.addEventListener('click', openSlipOverlay);
+  var unfoldSheetEl = document.querySelector('.unfold-sheet');
+  document.getElementById('slipNextBtn').addEventListener('click', function () {
+    var item = nextAction();
+    actionTextEl.textContent = item.text;
+    if (unfoldSheetEl) {
+      unfoldSheetEl.classList.remove('re-unfold');
+      void unfoldSheetEl.offsetWidth;
+      unfoldSheetEl.classList.add('re-unfold');
+    }
+  });
+  document.getElementById('slipCloseBtn').addEventListener('click', function () {
+    slipOverlay.classList.remove('open');
+  });
+  slipOverlay.addEventListener('click', function (e) {
+    if (e.target === slipOverlay) slipOverlay.classList.remove('open');
+  });
+
+  // Try starting saved ambience immediately on open, with first-gesture resume fallback
+  if (soundPrefs.wind.on || soundPrefs.rain.on || soundPrefs.leaf.on) {
+    if (initAudioEngine()) applyAudioVolumes();
+  }
+  function wakeSoundOnce() {
+    if (soundPrefs.wind.on || soundPrefs.rain.on || soundPrefs.leaf.on) {
+      if (initAudioEngine()) applyAudioVolumes();
+    }
+    document.removeEventListener('pointerdown', wakeSoundOnce);
+  }
+  document.addEventListener('pointerdown', wakeSoundOnce, { passive: true });
+  renderSoundUI();
+
+  renderNotes();
+})();
+</script>
+</body>
+</html>
