@@ -1540,18 +1540,18 @@
   <section class="sound-panel hidden" id="soundPanel" aria-label="대나무숲 배경음 설정">
     <div class="sound-row">
       <button class="s-toggle" type="button" data-ch="wind">바람</button>
-      <input class="s-slider" type="range" min="0" max="100" value="40" data-vol="wind" aria-label="바람 소리 음량">
-      <span class="s-val" data-val="wind">40%</span>
+      <input class="s-slider" type="range" min="0" max="100" value="50" data-vol="wind" aria-label="바람 소리 음량">
+      <span class="s-val" data-val="wind">50%</span>
     </div>
     <div class="sound-row">
       <button class="s-toggle" type="button" data-ch="rain">빗소리</button>
-      <input class="s-slider" type="range" min="0" max="100" value="35" data-vol="rain" aria-label="빗소리 음량">
-      <span class="s-val" data-val="rain">35%</span>
+      <input class="s-slider" type="range" min="0" max="100" value="50" data-vol="rain" aria-label="빗소리 음량">
+      <span class="s-val" data-val="rain">50%</span>
     </div>
     <div class="sound-row">
       <button class="s-toggle" type="button" data-ch="leaf">잎소리</button>
-      <input class="s-slider" type="range" min="0" max="100" value="30" data-vol="leaf" aria-label="잎소리 음량">
-      <span class="s-val" data-val="leaf">30%</span>
+      <input class="s-slider" type="range" min="0" max="100" value="50" data-vol="leaf" aria-label="잎소리 음량">
+      <span class="s-val" data-val="leaf">50%</span>
     </div>
   </section>
 
@@ -2792,9 +2792,9 @@
   var masterNode = null;
   var chNodes = {};
   var soundPrefs = {
-    wind: { on: false, vol: 40 },
-    rain: { on: false, vol: 35 },
-    leaf: { on: false, vol: 30 }
+    wind: { on: false, vol: 50 },
+    rain: { on: false, vol: 50 },
+    leaf: { on: false, vol: 50 }
   };
   try {
     var savedSound = STORE.get('sound_prefs_v3');
